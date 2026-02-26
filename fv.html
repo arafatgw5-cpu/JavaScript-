@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript — বাদ পড়া গুরুত্বপূর্ণ Topics</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07090f;
+            --bg2: #0d1117;
+            --card: #111827;
+            --card2: #161f2e;
+            --border: #1e2d45;
+            --border2: #243347;
+            --teal: #00d4aa;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --sky: #38bdf8;
+            --violet: #a78bfa;
+            --lime: #84cc16;
+            --text: #e2e8f0;
+            --text2: #64748b;
+            --text3: #94a3b8;
+            --code-bg: #050810;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--teal);
+            border-radius: 5px
+        }
+
+        /* ─── NOISE TEXTURE ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: .4;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-lines {
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(0, 212, 170, .04) 60px),
+                repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(0, 212, 170, .04) 60px);
+            animation: drift 30s linear infinite;
+        }
+
+        @keyframes drift {
+            to {
+                background-position: 0 60px, 60px 0
+            }
+        }
+
+        .hero-orb {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 212, 170, .08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 212, 170, .08);
+            border: 1px solid rgba(0, 212, 170, .25);
+            color: var(--teal);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            animation: up .7s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(42px, 9vw, 96px);
+            font-weight: 800;
+            line-height: .9;
+            letter-spacing: -2px;
+            animation: up .7s ease .15s both;
+        }
+
+        .hero h1 span {
+            color: var(--teal)
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text3);
+            max-width: 540px;
+            margin: 18px auto 0;
+            animation: up .7s ease .3s both;
+            line-height: 1.8;
+        }
+
+        .topic-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 32px;
+            animation: up .7s ease .45s both;
+        }
+
+        .chip {
+            background: var(--card);
+            border: 1px solid var(--border2);
+            color: var(--text3);
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all .25s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .chip:hover {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #000;
+            transform: translateY(-2px)
+        }
+
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ─── LAYOUT ─── */
+        .wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        /* ─── CHAPTER ─── */
+        .chapter {
+            padding: 70px 0 20px;
+            position: relative
+        }
+
+        .ch-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--teal);
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .ch-label::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--teal)
+        }
+
+        .chapter h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(26px, 5vw, 40px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+            line-height: 1.1;
+        }
+
+        .chapter .ch-sub {
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 28px;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        /* ─── STORY ─── */
+        .story {
+            background: linear-gradient(135deg, rgba(245, 158, 11, .06), rgba(245, 158, 11, .01));
+            border: 1px solid rgba(245, 158, 11, .2);
+            border-left: 3px solid var(--amber);
+            border-radius: 0 12px 12px 0;
+            padding: 22px 26px;
+            margin-bottom: 26px;
+        }
+
+        .story-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, .12);
+            color: var(--amber);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .story p {
+            color: #c8d0e0;
+            font-size: 14.5px;
+            line-height: 1.85
+        }
+
+        .story .hl {
+            color: var(--amber);
+            font-weight: 600
+        }
+
+        /* ─── CODE ─── */
+        .codeblock {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .cb-head {
+            background: rgba(255, 255, 255, .03);
+            padding: 9px 16px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%
+        }
+
+        .cb-name {
+            color: var(--text2);
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            margin-left: auto
+        }
+
+        .cb-body {
+            padding: 18px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            line-height: 1.85;
+            overflow-x: auto;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        /* syntax */
+        .k {
+            color: #c792ea
+        }
+
+        .s {
+            color: #c3e88d
+        }
+
+        .n {
+            color: #82aaff
+        }
+
+        .f {
+            color: #82aaff
+        }
+
+        .cm {
+            color: #4a5568;
+            font-style: italic
+        }
+
+        .nu {
+            color: #f78c6c
+        }
+
+        .op {
+            color: #89ddff
+        }
+
+        .t {
+            color: #cdd3de
+        }
+
+        .prop {
+            color: #ffcb6b
+        }
+
+        .bn {
+            color: #f07178
+        }
+
+        /* ─── CALLOUT BOXES ─── */
+        .tip,
+        .warn,
+        .info,
+        .danger {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .tip {
+            background: rgba(132, 204, 22, .06);
+            border: 1px solid rgba(132, 204, 22, .2);
+            color: #b3d97a
+        }
+
+        .warn {
+            background: rgba(245, 158, 11, .06);
+            border: 1px solid rgba(245, 158, 11, .2);
+            color: #fcd490
+        }
+
+        .info {
+            background: rgba(56, 189, 248, .06);
+            border: 1px solid rgba(56, 189, 248, .2);
+            color: #7dd3fc
+        }
+
+        .danger {
+            background: rgba(244, 63, 94, .06);
+            border: 1px solid rgba(244, 63, 94, .2);
+            color: #fca5a5
+        }
+
+        .ico {
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 1px
+        }
+
+        /* ─── TABLE ─── */
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 22px;
+            font-size: 13.5px
+        }
+
+        .tbl th {
+            background: var(--card2);
+            color: var(--teal);
+            padding: 11px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--teal);
+            font-size: 12px;
+            letter-spacing: .5px;
+            font-weight: 700
+        }
+
+        .tbl td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text3);
+            vertical-align: top
+        }
+
+        .tbl tr:hover td {
+            background: rgba(255, 255, 255, .02);
+            color: var(--text)
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--sky)
+        }
+
+        /* ─── DIVIDER ─── */
+        .div {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border2), transparent);
+            margin: 0
+        }
+
+        /* ─── DEMO ─── */
+        .demo {
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .demo h4 {
+            color: var(--teal);
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .demo-btn {
+            background: var(--teal);
+            color: #000;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 3px;
+            transition: all .2s;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 212, 170, .3)
+        }
+
+        .demo-btn.rose {
+            background: var(--rose);
+            color: #fff
+        }
+
+        .demo-btn.rose:hover {
+            box-shadow: 0 6px 18px rgba(244, 63, 94, .3)
+        }
+
+        .demo-btn.amber {
+            background: var(--amber);
+            color: #000
+        }
+
+        .demo-btn.amber:hover {
+            box-shadow: 0 6px 18px rgba(245, 158, 11, .3)
+        }
+
+        .demo-btn.ghost {
+            background: transparent;
+            border: 1px solid var(--border2);
+            color: var(--text2)
+        }
+
+        .demo-btn.ghost:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            box-shadow: none
+        }
+
+        .demo-inp {
+            background: var(--code-bg);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            padding: 9px 14px;
+            color: var(--text);
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14px;
+            width: 180px;
+            margin: 3px;
+            transition: border-color .3s;
+        }
+
+        .demo-inp:focus {
+            outline: none;
+            border-color: var(--teal)
+        }
+
+        .demo-out {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: var(--code-bg);
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            transition: all .3s;
+            color: var(--text3);
+        }
+
+        /* ─── FADE IN ─── */
+        .fi {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all .6s ease
+        }
+
+        .fi.vis {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* ─── GRID CARDS ─── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: 12px;
+            padding: 18px;
+            transition: all .3s;
+        }
+
+        .info-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, .1)
+        }
+
+        .ic-label {
+            font-size: 10px;
+            color: var(--teal);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .ic-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--sky);
+            background: var(--code-bg);
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: block;
+            white-space: pre-wrap
+        }
+
+        .ic-desc {
+            font-size: 13px;
+            color: var(--text2)
+        }
+
+        /* ─── PROGRESS BAR DEMO ─── */
+        .prog-wrap {
+            background: rgba(255, 255, 255, .05);
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+            margin: 6px 0
+        }
+
+        .prog-bar {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--teal), var(--sky));
+            transition: width .5s ease
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text2);
+            font-size: 13px;
+            border-top: 1px solid var(--border)
+        }
+
+        footer span {
+            color: var(--teal)
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+        <div class="hero-lines"></div>
+        <div class="hero-orb"></div>
+        <div style="position:relative;z-index:1">
+            <div class="hero-tag">⚡ Part 2 — Missing Topics</div>
+            <h1>JAVASCRIPT<br><span>বাদ পড়া</span><br>Topics</h1>
+            <p class="hero-desc">
+                if/else, Loop, String Methods, Array Methods, Math, try/catch,
+                setTimeout — সব গুরুত্বপূর্ণ বিষয় গল্পে গল্পে, বাংলায়।
+            </p>
+            <div class="topic-chips">
+                <a href="#ifelse" class="chip">if / else</a>
+                <a href="#switch" class="chip">switch</a>
+                <a href="#forloop" class="chip">for loop</a>
+                <a href="#while" class="chip">while</a>
+                <a href="#break" class="chip">break / continue</a>
+                <a href="#string" class="chip">String Methods</a>
+                <a href="#number" class="chip">Number & Math</a>
+                <a href="#arr" class="chip">Array Methods</a>
+                <a href="#destruct" class="chip">Destructuring</a>
+                <a href="#spread" class="chip">Spread / Rest</a>
+                <a href="#trycatch" class="chip">try / catch</a>
+                <a href="#scope" class="chip">Scope & Hoisting</a>
+                <a href="#timer" class="chip">setTimeout</a>
+                <a href="#ternary" class="chip">Ternary ও Short Circuit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 1: if / else
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="ifelse">
+            <div class="ch-label">CHAPTER 01</div>
+            <h2>if / else — সিদ্ধান্ত নেওয়া</h2>
+            <div class="ch-sub">CONDITIONAL STATEMENTS · if · else if · else</div>
+
+            <div class="story">
+                <div class="story-tag">🚦 গল্প — ট্রাফিক পুলিশ করিম</div>
+                <p>
+                    ট্রাফিক পুলিশ করিম রাস্তায় দাঁড়িয়ে সিদ্ধান্ত নেয়:<br><br>
+                    <span class="hl">সিগন্যাল সবুজ?</span> → গাড়ি যেতে দাও<br>
+                    <span class="hl">সিগন্যাল হলুদ?</span> → ধীরে যাও<br>
+                    <span class="hl">সিগন্যাল লাল?</span> → থামো!<br><br>
+                    প্রতিদিন একই নিয়মে সে সিদ্ধান্ত নেয়।
+                    JavaScript-এ এই "যদি...তাহলে...নইলে" পদ্ধতিই হলো <span class="hl">if / else if / else!</span>
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">if-else.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// সাধারণ if</span>
+                    <span class="k">let</span> <span class="n">signal</span> <span class="op">=</span> <span
+                        class="s">"green"</span><span class="t">;</span>
+
+                    <span class="k">if</span> <span class="t">(</span><span class="n">signal</span> <span
+                        class="op">===</span> <span class="s">"green"</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গাড়ি যেতে দাও ✅"</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// if / else</span>
+                    <span class="k">let</span> <span class="n">boyos</span> <span class="op">=</span> <span
+                        class="nu">16</span><span class="t">;</span>
+
+                    <span class="k">if</span> <span class="t">(</span><span class="n">boyos</span> <span
+                        class="op">>=</span> <span class="nu">18</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"ভোট দিতে পারবে 🗳️"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">else</span> <span class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"এখনো ছোট, অপেক্ষা করো ⏳"</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// if / else if / else — একাধিক শর্ত</span>
+                    <span class="k">let</span> <span class="n">marks</span> <span class="op">=</span> <span
+                        class="nu">75</span><span class="t">;</span>
+
+                    <span class="k">if</span> <span class="t">(</span><span class="n">marks</span> <span
+                        class="op">>=</span> <span class="nu">90</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গ্রেড: A+ 🌟"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">else if</span> <span class="t">(</span><span
+                        class="n">marks</span> <span class="op">>=</span> <span class="nu">80</span><span class="t">)
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গ্রেড: A 🎯"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">else if</span> <span class="t">(</span><span
+                        class="n">marks</span> <span class="op">>=</span> <span class="nu">70</span><span class="t">)
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গ্রেড: B 👍"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">else if</span> <span class="t">(</span><span
+                        class="n">marks</span> <span class="op">>=</span> <span class="nu">60</span><span class="t">)
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গ্রেড: C 📚"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">else</span> <span class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গ্রেড: F 😢 হাল ছেড়ো না!"</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// Nested if — if-এর ভেতরে if</span>
+                    <span class="k">let</span> <span class="n">rain</span> <span class="op">=</span> <span
+                        class="k">true</span><span class="t">;</span>
+                    <span class="k">let</span> <span class="n">umbrella</span> <span class="op">=</span> <span
+                        class="k">false</span><span class="t">;</span>
+
+                    <span class="k">if</span> <span class="t">(</span><span class="n">rain</span><span class="t">)
+                        {</span>
+                    <span class="k">if</span> <span class="t">(</span><span class="n">umbrella</span><span class="t">)
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"বৃষ্টি আছে, ছাতা আছে ✅"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">else</span> <span class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"বৃষ্টি আছে কিন্তু ছাতা নেই ☔"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="t">}</span>
+                </div>
+            </div>
+
+            <!-- LIVE DEMO -->
+            <div class="demo">
+                <h4>⚡ লাইভ — নম্বর দিয়ে গ্রেড বের করো</h4>
+                <input type="number" class="demo-inp" id="markInp" placeholder="নম্বর লেখো (0-100)" min="0" max="100">
+                <button class="demo-btn" onclick="calcGrade()">গ্রেড দেখাও</button>
+                <div class="demo-out" id="gradeOut" style="color:var(--text2)">👆 নম্বর লিখে বোতাম চাপো</div>
+            </div>
+
+            <div class="tip"><span class="ico">💡</span><span><strong>মনে রেখো:</strong> JavaScript উপর থেকে নিচে শর্ত
+                    চেক করে। প্রথম যেটা <strong>true</strong> হয় সেটাই চালায়, বাকিগুলো skip করে!</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 2: switch
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="switch">
+            <div class="ch-label">CHAPTER 02</div>
+            <h2>switch / case — মেনু থেকে বাছাই</h2>
+            <div class="ch-sub">SWITCH · CASE · BREAK · DEFAULT</div>
+
+            <div class="story">
+                <div class="story-tag">🍽️ গল্প — রেস্তোরাঁর মেনু</div>
+                <p>
+                    রেস্তোরাঁয় ওয়েটার সালাম অর্ডার নেয়। কাস্টমার বলে "১ নম্বর" — সালাম জানে এটা "বিরিয়ানি"।
+                    "২ নম্বর" মানে "খিচুড়ি", "৩ নম্বর" মানে "ভাত-মাছ"।<br><br>
+                    প্রতিটা অর্ডার নম্বর আলাদা আলাদা খাবারের সাথে মিলিয়ে দেখে।
+                    এই "নম্বর মিলিয়ে কাজ করা" পদ্ধতিই হলো <span class="hl">switch / case!</span><br><br>
+                    একই কাজ if/else দিয়েও করা যায়, কিন্তু switch অনেক <span class="hl">পরিষ্কার দেখায়।</span>
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">switch.js</span>
+                </div>
+                <div class="cb-body"><span class="k">let</span> <span class="n">order</span> <span class="op">=</span>
+                    <span class="nu">2</span><span class="t">;</span>
+
+                    <span class="k">switch</span> <span class="t">(</span><span class="n">order</span><span class="t">)
+                        {</span>
+                    <span class="k">case</span> <span class="nu">1</span><span class="t">:</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"বিরিয়ানি 🍛"</span><span class="t">);</span>
+                    <span class="k">break</span><span class="t">;</span> <span class="cm">// break না দিলে নিচের case-ও
+                        চলবে!</span>
+
+                    <span class="k">case</span> <span class="nu">2</span><span class="t">:</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"খিচুড়ি 🥘"</span><span class="t">);</span>
+                    <span class="k">break</span><span class="t">;</span>
+
+                    <span class="k">case</span> <span class="nu">3</span><span class="t">:</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"ভাত-মাছ 🐟"</span><span class="t">);</span>
+                    <span class="k">break</span><span class="t">;</span>
+
+                    <span class="k">default</span><span class="t">:</span> <span class="cm">// কোনোটাই না মিললে</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"মেনুতে নেই ❌"</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// String দিয়ে switch</span>
+                    <span class="k">let</span> <span class="n">day</span> <span class="op">=</span> <span
+                        class="s">"শুক্রবার"</span><span class="t">;</span>
+
+                    <span class="k">switch</span> <span class="t">(</span><span class="n">day</span><span class="t">)
+                        {</span>
+                    <span class="k">case</span> <span class="s">"শনিবার"</span><span class="t">:</span>
+                    <span class="k">case</span> <span class="s">"রোববার"</span><span class="t">:</span> <span
+                        class="cm">// দুটো case একসাথে</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"সাপ্তাহিক ছুটি! 🎉"</span><span class="t">);</span>
+                    <span class="k">break</span><span class="t">;</span>
+
+                    <span class="k">case</span> <span class="s">"শুক্রবার"</span><span class="t">:</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"জুম্মার নামাজ 🕌"</span><span class="t">);</span>
+                    <span class="k">break</span><span class="t">;</span>
+
+                    <span class="k">default</span><span class="t">:</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"কাজের দিন 💼"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                </div>
+            </div>
+
+            <div class="warn"><span class="ico">⚠️</span><span><strong>break ভুলো না!</strong> break না দিলে JavaScript
+                    একটা case চালানোর পর থামে না — পরের সব case-ও চালিয়ে যায়। এটাকে বলে "fall-through"।</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 3: for loop
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="forloop">
+            <div class="ch-label">CHAPTER 03</div>
+            <h2>for Loop — বারবার একই কাজ</h2>
+            <div class="ch-sub">for · for...of · for...in · forEach</div>
+
+            <div class="story">
+                <div class="story-tag">📚 গল্প — শিক্ষক নাদিয়ার হাজিরা খাতা</div>
+                <p>
+                    শিক্ষক নাদিয়া প্রতিদিন ক্লাসে এসে হাজিরা নেন। ৪০ জন ছাত্রের নাম একে একে ডাকেন।<br><br>
+                    প্রতিটা নামের জন্য একই কাজ — "উপস্থিত?" জিজ্ঞেস করা।
+                    এই একই কাজ ৪০ বার করার পদ্ধতিকেই বলে <span class="hl">LOOP!</span><br><br>
+                    বারবার একই ধরনের কাজ করতে হলে loop ব্যবহার করো — কোড একবার লেখো, হাজারবার চলবে।
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">for-loop.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// ১. for loop — সবচেয়ে সাধারণ</span>
+                    <span class="cm">// for (শুরু; শর্ত; প্রতিবার_পরিবর্তন)</span>
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">i</span> <span class="op">=</span> <span class="nu">1</span><span class="t">;
+                    </span><span class="n">i</span> <span class="op">&lt;=</span> <span class="nu">5</span><span
+                        class="t">; </span><span class="n">i</span><span class="op">++</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"ছাত্র নম্বর: "</span> <span class="op">+</span> <span
+                        class="n">i</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="cm">// → ছাত্র নম্বর: 1, 2, 3, 4, 5</span>
+
+                    <span class="cm">// ২. Array-র সব element ঘুরে দেখো</span>
+                    <span class="k">const</span> <span class="n">names</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="s">"রহিম"</span><span class="t">, </span><span
+                        class="s">"করিম"</span><span class="t">, </span><span class="s">"মিতু"</span><span
+                        class="t">];</span>
+
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">i</span> <span class="op">=</span> <span class="nu">0</span><span class="t">;
+                    </span><span class="n">i</span> <span class="op">&lt;</span> <span class="n">names</span><span
+                        class="t">.</span><span class="prop">length</span><span class="t">; </span><span
+                        class="n">i</span><span class="op">++</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">names</span><span class="t">[</span><span
+                        class="n">i</span><span class="t">]);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// ৩. for...of — Array loop-এর সহজ পদ্ধতি</span>
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">naam</span> <span class="k">of</span> <span class="n">names</span><span class="t">)
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"হাজির: "</span> <span class="op">+</span> <span
+                        class="n">naam</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// ৪. for...in — Object-এর key loop</span>
+                    <span class="k">const</span> <span class="n">student</span> <span class="op">=</span> <span
+                        class="t">{</span><span class="prop">naam</span><span class="t">:</span> <span
+                        class="s">"রহিম"</span><span class="t">, </span><span class="prop">boyos</span><span
+                        class="t">:</span> <span class="nu">20</span><span class="t">, </span><span
+                        class="prop">roll</span><span class="t">:</span> <span class="nu">101</span><span
+                        class="t">};</span>
+
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">key</span> <span class="k">in</span> <span class="n">student</span><span class="t">)
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">key</span> <span class="op">+</span> <span class="s">":
+                        "</span> <span class="op">+</span> <span class="n">student</span><span class="t">[</span><span
+                        class="n">key</span><span class="t">]);</span>
+                    <span class="t">}</span>
+                    <span class="cm">// naam: রহিম | boyos: 20 | roll: 101</span>
+
+                    <span class="cm">// ৫. Reverse loop — উল্টো দিক থেকে</span>
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">i</span> <span class="op">=</span> <span class="n">names</span><span
+                        class="t">.</span><span class="prop">length</span> <span class="op">-</span> <span
+                        class="nu">1</span><span class="t">; </span><span class="n">i</span> <span
+                        class="op">&gt;=</span> <span class="nu">0</span><span class="t">; </span><span
+                        class="n">i</span><span class="op">--</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">names</span><span class="t">[</span><span
+                        class="n">i</span><span class="t">]);</span> <span class="cm">// মিতু, করিম, রহিম</span>
+                    <span class="t">}</span>
+                </div>
+            </div>
+
+            <div class="demo">
+                <h4>⚡ লাইভ — ১ থেকে N পর্যন্ত যোগফল</h4>
+                <input type="number" class="demo-inp" id="sumN" placeholder="N লেখো (যেমন 100)" min="1">
+                <button class="demo-btn" onclick="calcSum()">যোগ করো</button>
+                <div class="demo-out" id="sumOut" style="color:var(--text2)">👆 একটা সংখ্যা দাও, for loop দিয়ে যোগ করবো
+                </div>
+            </div>
+
+            <table class="tbl">
+                <tr>
+                    <th>Loop</th>
+                    <th>কখন ব্যবহার করবে</th>
+                    <th>উদাহরণ</th>
+                </tr>
+                <tr>
+                    <td class="mono">for</td>
+                    <td>কতবার চলবে জানা থাকলে</td>
+                    <td class="mono">for(let i=0; i&lt;10; i++)</td>
+                </tr>
+                <tr>
+                    <td class="mono">for...of</td>
+                    <td>Array-র প্রতিটা item-এ</td>
+                    <td class="mono">for(let x of array)</td>
+                </tr>
+                <tr>
+                    <td class="mono">for...in</td>
+                    <td>Object-এর প্রতিটা key-তে</td>
+                    <td class="mono">for(let k in obj)</td>
+                </tr>
+                <tr>
+                    <td class="mono">forEach</td>
+                    <td>Array method হিসেবে</td>
+                    <td class="mono">arr.forEach(x => ...)</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 4: while / do-while
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="while">
+            <div class="ch-label">CHAPTER 04</div>
+            <h2>while / do...while — যতক্ষণ শর্ত সত্য</h2>
+            <div class="ch-sub">while · do...while</div>
+
+            <div class="story">
+                <div class="story-tag">🍪 গল্প — জামাল বিস্কুট খাচ্ছে</div>
+                <p>
+                    জামালের সামনে এক প্লেট বিস্কুট আছে। সে খেতে থাকে <span class="hl">যতক্ষণ ক্ষুধা আছে।</span><br><br>
+                    "ক্ষুধা আছে? হ্যাঁ → একটা বিস্কুট খাও → আবার চেক করো..."<br>
+                    ক্ষুধা না থাকলে থামো।<br><br>
+                    এই "যতক্ষণ কিছু একটা সত্য, ততক্ষণ চালাও" পদ্ধতি হলো <span class="hl">while loop!</span><br><br>
+                    কতবার চলবে আগে থেকে জানা না থাকলে while ব্যবহার করো।
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">while.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// while — আগে শর্ত চেক, তারপর কাজ</span>
+                    <span class="k">let</span> <span class="n">biscuit</span> <span class="op">=</span> <span
+                        class="nu">5</span><span class="t">;</span>
+
+                    <span class="k">while</span> <span class="t">(</span><span class="n">biscuit</span> <span
+                        class="op">&gt;</span> <span class="nu">0</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"বিস্কুট খাচ্ছি! বাকি: "</span> <span class="op">+</span>
+                    <span class="n">biscuit</span><span class="t">);</span>
+                    <span class="n">biscuit</span><span class="op">--</span><span class="t">;</span> <span class="cm">//
+                        প্রতিবার একটা কমাও, নইলে infinite loop!</span>
+                    <span class="t">}</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"বিস্কুট শেষ 😢"</span><span class="t">);</span>
+
+                    <span class="cm">// do...while — আগে একবার কাজ, তারপর শর্ত চেক</span>
+                    <span class="cm">// অন্তত একবার চলবেই!</span>
+                    <span class="k">let</span> <span class="n">attempt</span> <span class="op">=</span> <span
+                        class="nu">0</span><span class="t">;</span>
+
+                    <span class="k">do</span> <span class="t">{</span>
+                    <span class="n">attempt</span><span class="op">++</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"চেষ্টা নম্বর: "</span> <span class="op">+</span> <span
+                        class="n">attempt</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">while</span> <span class="t">(</span><span
+                        class="n">attempt</span> <span class="op">&lt;</span> <span class="nu">3</span><span
+                        class="t">);</span>
+                    <span class="cm">// → চেষ্টা নম্বর: 1, 2, 3</span>
+
+                    <span class="cm">// বাস্তব উদাহরণ — সঠিক password না পাওয়া পর্যন্ত</span>
+                    <span class="k">let</span> <span class="n">tries</span> <span class="op">=</span> <span
+                        class="nu">0</span><span class="t">;</span>
+                    <span class="k">let</span> <span class="n">maxTries</span> <span class="op">=</span> <span
+                        class="nu">3</span><span class="t">;</span>
+
+                    <span class="k">while</span> <span class="t">(</span><span class="n">tries</span> <span
+                        class="op">&lt;</span> <span class="n">maxTries</span><span class="t">) {</span>
+                    <span class="n">tries</span><span class="op">++</span><span class="t">;</span>
+                    <span class="cm">// password চেক করো...</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">`চেষ্টা ${</span><span class="n">tries</span><span
+                        class="s">}/${</span><span class="n">maxTries</span><span class="s">}`</span><span
+                        class="t">);</span>
+                    <span class="t">}</span>
+                </div>
+            </div>
+
+            <div class="danger"><span class="ico">🚨</span><span><strong>Infinite Loop সাবধান!</strong> while loop-এ যদি
+                    শর্ত কখনো false না হয়, তাহলে loop কখনো থামবে না এবং browser crash করবে! সবসময় নিশ্চিত করো loop
+                    একসময় শেষ হবে।</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 5: break / continue
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="break">
+            <div class="ch-label">CHAPTER 05</div>
+            <h2>break ও continue — Loop নিয়ন্ত্রণ</h2>
+            <div class="ch-sub">break · continue</div>
+
+            <div class="story">
+                <div class="story-tag">🎮 গল্প — দারোয়ান হারুনের লিস্ট চেক</div>
+                <p>
+                    দারোয়ান হারুন একটা লিস্টে নাম খুঁজছে। সে একে একে নাম দেখছে।<br><br>
+                    <span class="hl">break:</span> "রহিম" পেয়ে গেলে আর খুঁজবে না — থামো!<br><br>
+                    <span class="hl">continue:</span> মহিলাদের নাম skip করো, পুরুষদের ডাকো — এড়িয়ে যাও, থামো না!
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">break-continue.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// break — loop থেকে বেরিয়ে যাও</span>
+                    <span class="k">const</span> <span class="n">names</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="s">"আলী"</span><span class="t">, </span><span
+                        class="s">"জামাল"</span><span class="t">, </span><span class="s">"রহিম"</span><span class="t">,
+                    </span><span class="s">"করিম"</span><span class="t">, </span><span class="s">"সালাম"</span><span
+                        class="t">];</span>
+
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">naam</span> <span class="k">of</span> <span class="n">names</span><span class="t">)
+                        {</span>
+                    <span class="k">if</span> <span class="t">(</span><span class="n">naam</span> <span
+                        class="op">===</span> <span class="s">"রহিম"</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"রহিম পাওয়া গেছে! থামো 🛑"</span><span class="t">);</span>
+                    <span class="k">break</span><span class="t">;</span> <span class="cm">// loop শেষ করো</span>
+                    <span class="t">}</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">naam</span> <span class="op">+</span> <span class="s">" — রহিম
+                        না"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="cm">// → আলী — রহিম না</span>
+                    <span class="cm">// → জামাল — রহিম না</span>
+                    <span class="cm">// → রহিম পাওয়া গেছে! থামো 🛑</span>
+
+                    <span class="cm">// continue — এই item skip করো, পরেরটায় যাও</span>
+                    <span class="k">const</span> <span class="n">numbers</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="nu">1</span><span class="t">, </span><span
+                        class="nu">2</span><span class="t">, </span><span class="nu">3</span><span class="t">,
+                    </span><span class="nu">4</span><span class="t">, </span><span class="nu">5</span><span class="t">,
+                    </span><span class="nu">6</span><span class="t">];</span>
+
+                    <span class="k">for</span> <span class="t">(</span><span class="k">let</span> <span
+                        class="n">num</span> <span class="k">of</span> <span class="n">numbers</span><span class="t">)
+                        {</span>
+                    <span class="k">if</span> <span class="t">(</span><span class="n">num</span> <span
+                        class="op">%</span> <span class="nu">2</span> <span class="op">===</span> <span
+                        class="nu">0</span><span class="t">) {</span>
+                    <span class="k">continue</span><span class="t">;</span> <span class="cm">// জোড় সংখ্যা skip
+                        করো</span>
+                    <span class="t">}</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">num</span> <span class="op">+</span> <span class="s">" বিজোড়
+                        সংখ্যা"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="cm">// → 1, 3, 5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 6: String Methods
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="string">
+            <div class="ch-label">CHAPTER 06</div>
+            <h2>String Methods — লেখার সাথে কাজ</h2>
+            <div class="ch-sub">length · toUpperCase · includes · slice · split · trim · replace</div>
+
+            <div class="story">
+                <div class="story-tag">✂️ গল্প — সম্পাদক রিতার অফিস</div>
+                <p>
+                    সম্পাদক রিতার কাজ হলো লেখা ঠিক করা। তার কাছে অনেক হাতিয়ার আছে:<br><br>
+                    <span class="hl">লেখা কত বড়?</span> (length) &nbsp;|&nbsp; <span class="hl">বড় হাতে করো</span>
+                    (toUpperCase) &nbsp;|&nbsp;
+                    <span class="hl">এই শব্দ আছে?</span> (includes) &nbsp;|&nbsp; <span class="hl">একটু কেটে নাও</span>
+                    (slice) &nbsp;|&nbsp;
+                    <span class="hl">টুকরো করো</span> (split) &nbsp;|&nbsp; <span class="hl">ফাঁকা জায়গা সরাও</span>
+                    (trim) &nbsp;|&nbsp;
+                    <span class="hl">বদলে দাও</span> (replace)<br><br>
+                    এগুলোই JavaScript-এর <span class="hl">String Methods!</span>
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">string-methods.js</span>
+                </div>
+                <div class="cb-body"><span class="k">let</span> <span class="n">text</span> <span class="op">=</span>
+                    <span class="s">" হ্যালো বাংলাদেশ! "</span><span class="t">;</span>
+
+                    <span class="cm">// length — কত character আছে</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">text</span><span class="t">.</span><span
+                        class="prop">length</span><span class="t">);</span> <span class="cm">// 22</span>
+
+                    <span class="cm">// trim — শুরু ও শেষের ফাঁকা সরাও</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">text</span><span class="t">.</span><span
+                        class="f">trim</span><span class="t">());</span> <span class="cm">// "হ্যালো বাংলাদেশ!"</span>
+
+                    <span class="cm">// toUpperCase / toLowerCase</span>
+                    <span class="k">let</span> <span class="n">eng</span> <span class="op">=</span> <span
+                        class="s">"Hello World"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">eng</span><span class="t">.</span><span
+                        class="f">toUpperCase</span><span class="t">());</span> <span class="cm">// "HELLO WORLD"</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">eng</span><span class="t">.</span><span
+                        class="f">toLowerCase</span><span class="t">());</span> <span class="cm">// "hello world"</span>
+
+                    <span class="cm">// includes — কোনো অংশ আছে কিনা চেক করো</span>
+                    <span class="k">let</span> <span class="n">sentence</span> <span class="op">=</span> <span
+                        class="s">"JavaScript অনেক মজার ভাষা"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">sentence</span><span class="t">.</span><span
+                        class="f">includes</span><span class="t">(</span><span class="s">"মজার"</span><span
+                        class="t">));</span> <span class="cm">// true</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">sentence</span><span class="t">.</span><span
+                        class="f">includes</span><span class="t">(</span><span class="s">"কঠিন"</span><span
+                        class="t">));</span> <span class="cm">// false</span>
+
+                    <span class="cm">// slice(start, end) — অংশ বের করো</span>
+                    <span class="k">let</span> <span class="n">country</span> <span class="op">=</span> <span
+                        class="s">"Bangladesh"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">country</span><span class="t">.</span><span
+                        class="f">slice</span><span class="t">(</span><span class="nu">0</span><span class="t">,
+                    </span><span class="nu">4</span><span class="t">));</span> <span class="cm">// "Bang"</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">country</span><span class="t">.</span><span
+                        class="f">slice</span><span class="t">(</span><span class="op">-</span><span
+                        class="nu">4</span><span class="t">));</span> <span class="cm">// "desh" (শেষ থেকে)</span>
+
+                    <span class="cm">// split — নির্দিষ্ট চিহ্ন দিয়ে ভাগ করো</span>
+                    <span class="k">let</span> <span class="n">csv</span> <span class="op">=</span> <span
+                        class="s">"রহিম,করিম,মিতু,সালাম"</span><span class="t">;</span>
+                    <span class="k">let</span> <span class="n">arr</span> <span class="op">=</span> <span
+                        class="n">csv</span><span class="t">.</span><span class="f">split</span><span
+                        class="t">(</span><span class="s">","</span><span class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">arr</span><span class="t">);</span> <span class="cm">//
+                        ["রহিম", "করিম", "মিতু", "সালাম"]</span>
+
+                    <span class="cm">// replace — কোনো অংশ বদলে দাও</span>
+                    <span class="k">let</span> <span class="n">msg</span> <span class="op">=</span> <span class="s">"আমি
+                        রহিম, রহিম ভালো ছেলে"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">msg</span><span class="t">.</span><span
+                        class="f">replace</span><span class="t">(</span><span class="s">"রহিম"</span><span class="t">,
+                    </span><span class="s">"করিম"</span><span class="t">));</span>
+                    <span class="cm">// প্রথম "রহিম" বদলায়: "আমি করিম, রহিম ভালো ছেলে"</span>
+
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">msg</span><span class="t">.</span><span
+                        class="f">replaceAll</span><span class="t">(</span><span class="s">"রহিম"</span><span
+                        class="t">, </span><span class="s">"করিম"</span><span class="t">));</span>
+                    <span class="cm">// সব "রহিম" বদলায়: "আমি করিম, করিম ভালো ছেলে"</span>
+
+                    <span class="cm">// indexOf — কোথায় আছে খোঁজো</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">country</span><span class="t">.</span><span
+                        class="f">indexOf</span><span class="t">(</span><span class="s">"lad"</span><span
+                        class="t">));</span> <span class="cm">// 4 (index)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">country</span><span class="t">.</span><span
+                        class="f">indexOf</span><span class="t">(</span><span class="s">"xyz"</span><span
+                        class="t">));</span> <span class="cm">// -1 (নেই)</span>
+
+                    <span class="cm">// startsWith / endsWith</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">country</span><span class="t">.</span><span
+                        class="f">startsWith</span><span class="t">(</span><span class="s">"Ban"</span><span
+                        class="t">));</span> <span class="cm">// true</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">country</span><span class="t">.</span><span
+                        class="f">endsWith</span><span class="t">(</span><span class="s">"esh"</span><span
+                        class="t">));</span> <span class="cm">// true</span>
+                </div>
+            </div>
+
+            <div class="demo">
+                <h4>⚡ লাইভ — String Methods চেষ্টা করো</h4>
+                <input type="text" class="demo-inp" id="strInp" placeholder="কিছু লেখো..." style="width:220px">
+                <button class="demo-btn" onclick="strDemo('upper')">বড় হাতে</button>
+                <button class="demo-btn amber" onclick="strDemo('len')">Length</button>
+                <button class="demo-btn ghost" onclick="strDemo('rev')">উল্টো করো</button>
+                <div class="demo-out" id="strOut" style="color:var(--text2)">👆 লিখে বোতাম চাপো</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 7: Number & Math
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="number">
+            <div class="ch-label">CHAPTER 07</div>
+            <h2>Number ও Math — সংখ্যার সাথে কাজ</h2>
+            <div class="ch-sub">parseInt · parseFloat · toFixed · Math.round · Math.random</div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">number-math.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// parseInt — string থেকে integer বানাও</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">parseInt</span><span class="t">(</span><span
+                        class="s">"42"</span><span class="t">));</span> <span class="cm">// 42</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">parseInt</span><span class="t">(</span><span
+                        class="s">"42.9"</span><span class="t">));</span> <span class="cm">// 42 (দশমিক কেটে
+                        দেয়)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">parseInt</span><span class="t">(</span><span
+                        class="s">"abc"</span><span class="t">));</span> <span class="cm">// NaN (Not a Number)</span>
+
+                    <span class="cm">// parseFloat — দশমিক সহ সংখ্যা</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">parseFloat</span><span class="t">(</span><span
+                        class="s">"3.14"</span><span class="t">));</span> <span class="cm">// 3.14</span>
+
+                    <span class="cm">// isNaN — সংখ্যা কিনা চেক করো</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">isNaN</span><span class="t">(</span><span
+                        class="s">"hello"</span><span class="t">));</span> <span class="cm">// true</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">isNaN</span><span class="t">(</span><span
+                        class="nu">42</span><span class="t">));</span> <span class="cm">// false</span>
+
+                    <span class="cm">// toFixed — দশমিক স্থান নির্ধারণ</span>
+                    <span class="k">let</span> <span class="n">price</span> <span class="op">=</span> <span
+                        class="nu">45.6789</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">price</span><span class="t">.</span><span
+                        class="f">toFixed</span><span class="t">(</span><span class="nu">2</span><span
+                        class="t">));</span> <span class="cm">// "45.68"</span>
+
+                    <span class="cm">// ===== Math Object =====</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">round</span><span class="t">(</span><span class="nu">4.6</span><span
+                        class="t">));</span> <span class="cm">// 5 (নিকটতম পূর্ণ সংখ্যা)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">floor</span><span class="t">(</span><span class="nu">4.9</span><span
+                        class="t">));</span> <span class="cm">// 4 (নিচে গোল করো)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">ceil</span><span class="t">(</span><span class="nu">4.1</span><span
+                        class="t">));</span> <span class="cm">// 5 (উপরে গোল করো)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">abs</span><span class="t">(</span><span class="op">-</span><span
+                        class="nu">15</span><span class="t">));</span> <span class="cm">// 15 (পরম মান)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">max</span><span class="t">(</span><span class="nu">3</span><span class="t">,
+                    </span><span class="nu">7</span><span class="t">, </span><span class="nu">2</span><span class="t">,
+                    </span><span class="nu">9</span><span class="t">, </span><span class="nu">1</span><span
+                        class="t">));</span> <span class="cm">// 9 (সবচেয়ে বড়)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">min</span><span class="t">(</span><span class="nu">3</span><span class="t">,
+                    </span><span class="nu">7</span><span class="t">, </span><span class="nu">2</span><span class="t">,
+                    </span><span class="nu">9</span><span class="t">, </span><span class="nu">1</span><span
+                        class="t">));</span> <span class="cm">// 1 (সবচেয়ে ছোট)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">pow</span><span class="t">(</span><span class="nu">2</span><span class="t">,
+                    </span><span class="nu">10</span><span class="t">));</span> <span class="cm">// 1024 (2^10)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">sqrt</span><span class="t">(</span><span class="nu">144</span><span
+                        class="t">));</span> <span class="cm">// 12 (বর্গমূল)</span>
+
+                    <span class="cm">// Math.random() — 0 থেকে 1-এর মধ্যে random সংখ্যা</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">random</span><span class="t">());</span> <span class="cm">// 0.7234... (প্রতিবার
+                        আলাদা)</span>
+
+                    <span class="cm">// 1 থেকে 6 (লুডোর ছক্কার মতো)</span>
+                    <span class="k">let</span> <span class="n">dice</span> <span class="op">=</span> <span
+                        class="prop">Math</span><span class="t">.</span><span class="f">floor</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">random</span><span class="t">() </span><span class="op">*</span> <span
+                        class="nu">6</span><span class="t">) </span><span class="op">+</span> <span
+                        class="nu">1</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"ছক্কায় পড়লো: "</span> <span class="op">+</span> <span
+                        class="n">dice</span><span class="t">);</span>
+                </div>
+            </div>
+
+            <div class="demo">
+                <h4>⚡ লাইভ — ছক্কা ছোড়ো!</h4>
+                <button class="demo-btn" onclick="rollDice()">🎲 ছক্কা ছোড়ো</button>
+                <div class="demo-out" id="diceOut" style="font-size:40px;justify-content:center;color:var(--text2)">👆
+                    ছক্কা ছোড়ো</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 8: Array Methods
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="arr">
+            <div class="ch-label">CHAPTER 08</div>
+            <h2>Array Methods — তালিকায় শক্তিশালী কাজ</h2>
+            <div class="ch-sub">map · filter · reduce · find · some · every</div>
+
+            <div class="story">
+                <div class="story-tag">🏭 গল্প — কারখানার তিনটা মেশিন</div>
+                <p>
+                    একটা কারখানায় তিনটা বিশেষ মেশিন আছে:<br><br>
+                    <span class="hl">🔄 map মেশিন</span> — প্রতিটা জিনিস রূপান্তর করে নতুন তালিকা বানায়। [1,2,3] →
+                    [2,4,6]<br><br>
+                    <span class="hl">🔍 filter মেশিন</span> — শুধু যোগ্য জিনিসগুলো বেছে নেয়। [1,2,3,4,5] → শুধু জোড়:
+                    [2,4]<br><br>
+                    <span class="hl">➕ reduce মেশিন</span> — সব জিনিস মিলিয়ে একটা ফলাফল বানায়। [1,2,3,4] → মোট: 10
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">array-methods.js</span>
+                </div>
+                <div class="cb-body"><span class="k">const</span> <span class="n">marks</span> <span class="op">=</span>
+                    <span class="t">[</span><span class="nu">45</span><span class="t">, </span><span
+                        class="nu">78</span><span class="t">, </span><span class="nu">92</span><span class="t">,
+                    </span><span class="nu">55</span><span class="t">, </span><span class="nu">88</span><span
+                        class="t">, </span><span class="nu">34</span><span class="t">, </span><span
+                        class="nu">96</span><span class="t">];</span>
+
+                    <span class="cm">// ১. map — প্রতিটা item বদলে নতুন Array বানাও</span>
+                    <span class="k">const</span> <span class="n">doubled</span> <span class="op">=</span> <span
+                        class="n">marks</span><span class="t">.</span><span class="f">map</span><span
+                        class="t">(</span><span class="n">m</span> <span class="op">=&gt;</span> <span
+                        class="n">m</span> <span class="op">*</span> <span class="nu">2</span><span class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">doubled</span><span class="t">);</span> <span class="cm">//
+                        [90, 156, 184, 110, 176, 68, 192]</span>
+
+                    <span class="k">const</span> <span class="n">graded</span> <span class="op">=</span> <span
+                        class="n">marks</span><span class="t">.</span><span class="f">map</span><span
+                        class="t">(</span><span class="n">m</span> <span class="op">=&gt;</span> <span
+                        class="n">m</span> <span class="op">&gt;=</span> <span class="nu">80</span> <span
+                        class="op">?</span> <span class="s">"A"</span> <span class="op">:</span> <span
+                        class="s">"B"</span><span class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">graded</span><span class="t">);</span> <span class="cm">//
+                        ["B","B","A","B","A","B","A"]</span>
+
+                    <span class="cm">// ২. filter — শর্তে পাস করাগুলো রাখো</span>
+                    <span class="k">const</span> <span class="n">passed</span> <span class="op">=</span> <span
+                        class="n">marks</span><span class="t">.</span><span class="f">filter</span><span
+                        class="t">(</span><span class="n">m</span> <span class="op">=&gt;</span> <span
+                        class="n">m</span> <span class="op">&gt;=</span> <span class="nu">50</span><span
+                        class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">passed</span><span class="t">);</span> <span class="cm">//
+                        [78, 92, 55, 88, 96]</span>
+
+                    <span class="k">const</span> <span class="n">aPlus</span> <span class="op">=</span> <span
+                        class="n">marks</span><span class="t">.</span><span class="f">filter</span><span
+                        class="t">(</span><span class="n">m</span> <span class="op">=&gt;</span> <span
+                        class="n">m</span> <span class="op">&gt;=</span> <span class="nu">90</span><span
+                        class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">aPlus</span><span class="t">);</span> <span class="cm">// [92,
+                        96] — A+ পেয়েছে মাত্র ২ জন</span>
+
+                    <span class="cm">// ৩. reduce — সব মিলিয়ে একটা ফলাফল</span>
+                    <span class="k">const</span> <span class="n">total</span> <span class="op">=</span> <span
+                        class="n">marks</span><span class="t">.</span><span class="f">reduce</span><span
+                        class="t">((</span><span class="n">sum</span><span class="t">, </span><span
+                        class="n">m</span><span class="t">) </span><span class="op">=&gt;</span> <span
+                        class="n">sum</span> <span class="op">+</span> <span class="n">m</span><span class="t">,
+                    </span><span class="nu">0</span><span class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">total</span><span class="t">);</span> <span class="cm">//
+                        488</span>
+
+                    <span class="k">const</span> <span class="n">avg</span> <span class="op">=</span> <span
+                        class="n">total</span> <span class="op">/</span> <span class="n">marks</span><span
+                        class="t">.</span><span class="prop">length</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">avg</span><span class="t">.</span><span
+                        class="f">toFixed</span><span class="t">(</span><span class="nu">1</span><span
+                        class="t">));</span> <span class="cm">// 69.7</span>
+
+                    <span class="cm">// ৪. find — প্রথম মিলটা ফেরত দাও</span>
+                    <span class="k">const</span> <span class="n">firstPass</span> <span class="op">=</span> <span
+                        class="n">marks</span><span class="t">.</span><span class="f">find</span><span
+                        class="t">(</span><span class="n">m</span> <span class="op">=&gt;</span> <span
+                        class="n">m</span> <span class="op">&gt;=</span> <span class="nu">80</span><span
+                        class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">firstPass</span><span class="t">);</span> <span class="cm">//
+                        78 (তালিকায় প্রথম যেটা >= 80)</span>
+
+                    <span class="cm">// ৫. some — কোনো একটা শর্ত পূরণ করে?</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">marks</span><span class="t">.</span><span
+                        class="f">some</span><span class="t">(</span><span class="n">m</span> <span
+                        class="op">=&gt;</span> <span class="n">m</span> <span class="op">&gt;=</span> <span
+                        class="nu">90</span><span class="t">));</span> <span class="cm">// true (৯০+ আছে)</span>
+
+                    <span class="cm">// ৬. every — সব শর্ত পূরণ করে?</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">marks</span><span class="t">.</span><span
+                        class="f">every</span><span class="t">(</span><span class="n">m</span> <span
+                        class="op">=&gt;</span> <span class="n">m</span> <span class="op">&gt;=</span> <span
+                        class="nu">30</span><span class="t">));</span> <span class="cm">// true (সবাই >= 30)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">marks</span><span class="t">.</span><span
+                        class="f">every</span><span class="t">(</span><span class="n">m</span> <span
+                        class="op">=&gt;</span> <span class="n">m</span> <span class="op">&gt;=</span> <span
+                        class="nu">50</span><span class="t">));</span> <span class="cm">// false (৩৪ আছে)</span>
+
+                    <span class="cm">// ৭. sort — সাজাও</span>
+                    <span class="k">const</span> <span class="n">sorted</span> <span class="op">=</span> <span
+                        class="t">[...</span><span class="n">marks</span><span class="t">].</span><span
+                        class="f">sort</span><span class="t">((</span><span class="n">a</span><span
+                        class="t">,</span><span class="n">b</span><span class="t">) </span><span class="op">=&gt;</span>
+                    <span class="n">a</span> <span class="op">-</span> <span class="n">b</span><span class="t">);</span>
+                    <span class="cm">// ছোট → বড়</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">sorted</span><span class="t">);</span> <span class="cm">//
+                        [34, 45, 55, 78, 88, 92, 96]</span>
+                </div>
+            </div>
+
+            <table class="tbl">
+                <tr>
+                    <th>Method</th>
+                    <th>কী করে</th>
+                    <th>Return করে</th>
+                </tr>
+                <tr>
+                    <td class="mono">map(fn)</td>
+                    <td>প্রতিটা item বদলায়</td>
+                    <td>নতুন Array</td>
+                </tr>
+                <tr>
+                    <td class="mono">filter(fn)</td>
+                    <td>শর্তে পাস করাগুলো রাখে</td>
+                    <td>নতুন Array</td>
+                </tr>
+                <tr>
+                    <td class="mono">reduce(fn, init)</td>
+                    <td>সব মিলিয়ে একটা মান</td>
+                    <td>একটি মান</td>
+                </tr>
+                <tr>
+                    <td class="mono">find(fn)</td>
+                    <td>প্রথম মিল খোঁজে</td>
+                    <td>item বা undefined</td>
+                </tr>
+                <tr>
+                    <td class="mono">some(fn)</td>
+                    <td>কোনো একটা সত্য?</td>
+                    <td>true / false</td>
+                </tr>
+                <tr>
+                    <td class="mono">every(fn)</td>
+                    <td>সবগুলো সত্য?</td>
+                    <td>true / false</td>
+                </tr>
+                <tr>
+                    <td class="mono">sort(fn)</td>
+                    <td>সাজায়</td>
+                    <td>পরিবর্তিত Array</td>
+                </tr>
+                <tr>
+                    <td class="mono">includes(val)</td>
+                    <td>মান আছে কিনা</td>
+                    <td>true / false</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 9: Destructuring
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="destruct">
+            <div class="ch-label">CHAPTER 09</div>
+            <h2>Destructuring — বাক্স থেকে বের করা</h2>
+            <div class="ch-sub">Array Destructuring · Object Destructuring</div>
+
+            <div class="story">
+                <div class="story-tag">📦 গল্প — ডেলিভারি বয় আরিফের প্যাকেজ</div>
+                <p>
+                    ডেলিভারি বয় আরিফ একটা বাক্স নিয়ে এলো। ভেতরে আছে: চাল, ডাল, তেল।<br><br>
+                    পুরনো পদ্ধতিতে বের করতে হতো: <code>box[0]</code>, <code>box[1]</code>, <code>box[2]</code><br><br>
+                    Destructuring দিয়ে: <span class="hl">const [chal, dal, tel] = box;</span> — এক লাইনেই
+                    তিনটা!<br><br>
+                    Object-এর ক্ষেত্রেও একইভাবে নাম দিয়ে বের করা যায়।
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">destructuring.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// Array Destructuring</span>
+                    <span class="k">const</span> <span class="n">box</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="s">"চাল"</span><span class="t">, </span><span
+                        class="s">"ডাল"</span><span class="t">, </span><span class="s">"তেল"</span><span
+                        class="t">];</span>
+
+                    <span class="cm">// পুরনো পদ্ধতি</span>
+                    <span class="k">let</span> <span class="n">a</span> <span class="op">=</span> <span
+                        class="n">box</span><span class="t">[</span><span class="nu">0</span><span class="t">];</span>
+                    <span class="k">let</span> <span class="n">b</span> <span class="op">=</span> <span
+                        class="n">box</span><span class="t">[</span><span class="nu">1</span><span class="t">];</span>
+
+                    <span class="cm">// Destructuring — আধুনিক পদ্ধতি</span>
+                    <span class="k">const</span> <span class="t">[</span><span class="n">chal</span><span class="t">,
+                    </span><span class="n">dal</span><span class="t">, </span><span class="n">tel</span><span
+                        class="t">]</span> <span class="op">=</span> <span class="n">box</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">chal</span><span class="t">);</span> <span class="cm">//
+                        "চাল"</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">dal</span><span class="t">);</span> <span class="cm">//
+                        "ডাল"</span>
+
+                    <span class="cm">// কিছু skip করো</span>
+                    <span class="k">const</span> <span class="t">[</span><span class="n">first</span><span class="t">, ,
+                    </span><span class="n">third</span><span class="t">]</span> <span class="op">=</span> <span
+                        class="n">box</span><span class="t">;</span> <span class="cm">// মাঝেরটা skip</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">first</span><span class="t">, </span><span
+                        class="n">third</span><span class="t">);</span> <span class="cm">// "চাল" "তেল"</span>
+
+                    <span class="cm">// দুটো variable swap করো!</span>
+                    <span class="k">let</span> <span class="n">x</span> <span class="op">=</span> <span
+                        class="nu">10</span><span class="t">, </span><span class="n">y</span> <span class="op">=</span>
+                    <span class="nu">20</span><span class="t">;</span>
+                    <span class="t">[</span><span class="n">x</span><span class="t">, </span><span
+                        class="n">y</span><span class="t">]</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="n">y</span><span class="t">, </span><span class="n">x</span><span
+                        class="t">];</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">x</span><span class="t">, </span><span class="n">y</span><span
+                        class="t">);</span> <span class="cm">// 20, 10</span>
+
+                    <span class="cm">// Object Destructuring</span>
+                    <span class="k">const</span> <span class="n">student</span> <span class="op">=</span> <span
+                        class="t">{</span><span class="prop">naam</span><span class="t">:</span> <span
+                        class="s">"রহিম"</span><span class="t">, </span><span class="prop">boyos</span><span
+                        class="t">:</span> <span class="nu">20</span><span class="t">, </span><span
+                        class="prop">dept</span><span class="t">:</span> <span class="s">"CSE"</span><span
+                        class="t">};</span>
+
+                    <span class="cm">// পুরনো</span>
+                    <span class="k">let</span> <span class="n">naam</span> <span class="op">=</span> <span
+                        class="n">student</span><span class="t">.</span><span class="prop">naam</span><span
+                        class="t">;</span>
+                    <span class="k">let</span> <span class="n">boyos</span> <span class="op">=</span> <span
+                        class="n">student</span><span class="t">.</span><span class="prop">boyos</span><span
+                        class="t">;</span>
+
+                    <span class="cm">// Destructuring — আধুনিক</span>
+                    <span class="k">const</span> <span class="t">{</span> <span class="n">naam</span><span class="t">:
+                    </span><span class="n">studentNaam</span><span class="t">, </span><span class="n">boyos</span><span
+                        class="t">, </span><span class="n">dept</span> <span class="t">}</span> <span
+                        class="op">=</span> <span class="n">student</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">studentNaam</span><span class="t">);</span> <span
+                        class="cm">// "রহিম"</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">boyos</span><span class="t">);</span> <span class="cm">//
+                        20</span>
+
+                    <span class="cm">// Default value সহ</span>
+                    <span class="k">const</span> <span class="t">{</span> <span class="n">grade</span> <span
+                        class="op">=</span> <span class="s">"B"</span> <span class="t">}</span> <span
+                        class="op">=</span> <span class="n">student</span><span class="t">;</span> <span class="cm">//
+                        grade নেই, তাই default "B"</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">grade</span><span class="t">);</span> <span class="cm">//
+                        "B"</span>
+
+                    <span class="cm">// Function parameter-এ destructuring</span>
+                    <span class="k">function</span> <span class="f">showStudent</span><span class="t">({ </span><span
+                        class="n">naam</span><span class="t">, </span><span class="n">boyos</span> <span class="t">})
+                        {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">`${</span><span class="n">naam</span><span class="s">} এর বয়স
+                        ${</span><span class="n">boyos</span><span class="s">}`</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="f">showStudent</span><span class="t">(</span><span class="n">student</span><span
+                        class="t">);</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 10: Spread / Rest
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="spread">
+            <div class="ch-label">CHAPTER 10</div>
+            <h2>Spread ও Rest Operator — ... এর জাদু</h2>
+            <div class="ch-sub">Spread ... · Rest ...</div>
+
+            <div class="story">
+                <div class="story-tag">🃏 গল্প — তাশের প্যাকেট</div>
+                <p>
+                    <span class="hl">Spread (...)</span> — তাশের প্যাকেট খুলে সব তাশ টেবিলে ছড়িয়ে দাও।
+                    Array বা Object-এর সব কিছু বের করে ব্যবহার করো।<br><br>
+                    <span class="hl">Rest (...)</span> — বাকি সব তাশ একসাথে তুলে নাও।
+                    Function-এ "যতটা দাও সব নাও" পদ্ধতিতে কাজ করে।
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">spread-rest.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// ===== SPREAD (...) =====</span>
+
+                    <span class="cm">// Array কপি করো</span>
+                    <span class="k">const</span> <span class="n">a</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="nu">1</span><span class="t">, </span><span
+                        class="nu">2</span><span class="t">, </span><span class="nu">3</span><span class="t">];</span>
+                    <span class="k">const</span> <span class="n">b</span> <span class="op">=</span> <span
+                        class="t">[...</span><span class="n">a</span><span class="t">];</span> <span class="cm">// a-র
+                        কপি</span>
+
+                    <span class="cm">// দুটো Array জোড়া লাগাও</span>
+                    <span class="k">const</span> <span class="n">class1</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="s">"রহিম"</span><span class="t">, </span><span
+                        class="s">"করিম"</span><span class="t">];</span>
+                    <span class="k">const</span> <span class="n">class2</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="s">"মিতু"</span><span class="t">, </span><span
+                        class="s">"সালাম"</span><span class="t">];</span>
+                    <span class="k">const</span> <span class="n">allStudents</span> <span class="op">=</span> <span
+                        class="t">[...</span><span class="n">class1</span><span class="t">, ...</span><span
+                        class="n">class2</span><span class="t">];</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">allStudents</span><span class="t">);</span> <span
+                        class="cm">// ["রহিম","করিম","মিতু","সালাম"]</span>
+
+                    <span class="cm">// Math.max-এ Array ব্যবহার করো</span>
+                    <span class="k">const</span> <span class="n">nums</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="nu">5</span><span class="t">, </span><span
+                        class="nu">12</span><span class="t">, </span><span class="nu">3</span><span class="t">,
+                    </span><span class="nu">99</span><span class="t">, </span><span class="nu">7</span><span
+                        class="t">];</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="prop">Math</span><span class="t">.</span><span
+                        class="f">max</span><span class="t">(...</span><span class="n">nums</span><span
+                        class="t">));</span> <span class="cm">// 99</span>
+
+                    <span class="cm">// Object কপি ও মার্জ</span>
+                    <span class="k">const</span> <span class="n">user</span> <span class="op">=</span> <span
+                        class="t">{</span><span class="prop">naam</span><span class="t">:</span> <span
+                        class="s">"রহিম"</span><span class="t">, </span><span class="prop">boyos</span><span
+                        class="t">:</span> <span class="nu">20</span><span class="t">};</span>
+                    <span class="k">const</span> <span class="n">details</span> <span class="op">=</span> <span
+                        class="t">{</span><span class="prop">dept</span><span class="t">:</span> <span
+                        class="s">"CSE"</span><span class="t">, </span><span class="prop">roll</span><span
+                        class="t">:</span> <span class="nu">101</span><span class="t">};</span>
+
+                    <span class="k">const</span> <span class="n">fullProfile</span> <span class="op">=</span> <span
+                        class="t">{...</span><span class="n">user</span><span class="t">, ...</span><span
+                        class="n">details</span><span class="t">};</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">fullProfile</span><span class="t">);</span>
+                    <span class="cm">// {naam:"রহিম", boyos:20, dept:"CSE", roll:101}</span>
+
+                    <span class="cm">// একটা property বদলে কপি করো (immutable update)</span>
+                    <span class="k">const</span> <span class="n">updated</span> <span class="op">=</span> <span
+                        class="t">{...</span><span class="n">user</span><span class="t">, </span><span
+                        class="prop">boyos</span><span class="t">:</span> <span class="nu">21</span><span
+                        class="t">};</span> <span class="cm">// boyos 21 হবে</span>
+
+                    <span class="cm">// ===== REST (...) =====</span>
+                    <span class="cm">// Function-এ যতটা দাও সব নাও</span>
+                    <span class="k">function</span> <span class="f">sum</span><span class="t">(...</span><span
+                        class="n">numbers</span><span class="t">) {</span>
+                    <span class="k">return</span> <span class="n">numbers</span><span class="t">.</span><span
+                        class="f">reduce</span><span class="t">((</span><span class="n">s</span><span
+                        class="t">,</span><span class="n">n</span><span class="t">) </span><span class="op">=&gt;</span>
+                    <span class="n">s</span><span class="op">+</span><span class="n">n</span><span class="t">,
+                    </span><span class="nu">0</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">sum</span><span class="t">(</span><span
+                        class="nu">1</span><span class="t">, </span><span class="nu">2</span><span class="t">,
+                    </span><span class="nu">3</span><span class="t">));</span> <span class="cm">// 6</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">sum</span><span class="t">(</span><span
+                        class="nu">10</span><span class="t">, </span><span class="nu">20</span><span class="t">,
+                    </span><span class="nu">30</span><span class="t">, </span><span class="nu">40</span><span
+                        class="t">));</span> <span class="cm">// 100</span>
+
+                    <span class="cm">// Destructuring-এ rest</span>
+                    <span class="k">const</span> <span class="t">[</span><span class="n">head</span><span class="t">,
+                        ...</span><span class="n">tail</span><span class="t">]</span> <span class="op">=</span> <span
+                        class="t">[</span><span class="nu">1</span><span class="t">, </span><span
+                        class="nu">2</span><span class="t">, </span><span class="nu">3</span><span class="t">,
+                    </span><span class="nu">4</span><span class="t">];</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">head</span><span class="t">);</span> <span class="cm">//
+                        1</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">tail</span><span class="t">);</span> <span class="cm">// [2,
+                        3, 4]</span>
+                </div>
+            </div>
+
+            <div class="tip"><span class="ico">💡</span><span><strong>Spread vs Rest:</strong> দেখতে একই
+                    (<code>...</code>), কিন্তু কাজ উল্টো। Spread ছড়িয়ে দেয়, Rest একসাথে করে। Context দেখে বুঝতে হবে
+                    কোনটা।</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 11: try/catch
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="trycatch">
+            <div class="ch-label">CHAPTER 11</div>
+            <h2>try / catch / finally — ভুল সামলানো</h2>
+            <div class="ch-sub">try · catch · finally · throw · Error</div>
+
+            <div class="story">
+                <div class="story-tag">🏥 গল্প — ডাক্তার আরেফিনের সতর্কতা</div>
+                <p>
+                    ডাক্তার আরেফিন অপারেশন করার আগে সব প্রস্তুতি নেন।<br><br>
+                    তিনি জানেন যেকোনো সময় সমস্যা হতে পারে। তাই তার পরিকল্পনা:<br><br>
+                    <span class="hl">try:</span> অপারেশন করার চেষ্টা করো<br>
+                    <span class="hl">catch:</span> সমস্যা হলে তাৎক্ষণিক ব্যবস্থা নাও<br>
+                    <span class="hl">finally:</span> সমস্যা হোক বা না হোক, শেষে অপারেশন থিয়েটার পরিষ্কার করো<br><br>
+                    JavaScript-এও Error সামলানোর পদ্ধতি একই!
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">try-catch.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// সাধারণ try/catch</span>
+                    <span class="k">try</span> <span class="t">{</span>
+                    <span class="k">let</span> <span class="n">result</span> <span class="op">=</span> <span
+                        class="nu">10</span> <span class="op">/</span> <span class="nu">0</span><span class="t">;</span>
+                    <span class="cm">// Infinity হবে, error না</span>
+                    <span class="k">let</span> <span class="n">x</span> <span class="op">=</span> <span
+                        class="n">undefinedVar</span><span class="t">;</span> <span class="cm">// ReferenceError!</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"এটা দেখা যাবে না"</span><span class="t">);</span>
+                    <span class="t">} </span><span class="k">catch</span> <span class="t">(</span><span
+                        class="n">error</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"Error ধরা পড়েছে!"</span><span class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">error</span><span class="t">.</span><span
+                        class="prop">message</span><span class="t">);</span> <span class="cm">// error-র বার্তা</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">error</span><span class="t">.</span><span
+                        class="prop">name</span><span class="t">);</span> <span class="cm">// ReferenceError</span>
+                    <span class="t">} </span><span class="k">finally</span> <span class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"এটা সবসময় চলবে ✅"</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// throw — নিজে Error ছোড়ো</span>
+                    <span class="k">function</span> <span class="f">checkAge</span><span class="t">(</span><span
+                        class="n">age</span><span class="t">) {</span>
+                    <span class="k">if</span> <span class="t">(</span><span class="k">typeof</span> <span
+                        class="n">age</span> <span class="op">!==</span> <span class="s">"number"</span><span
+                        class="t">) {</span>
+                    <span class="k">throw</span> <span class="k">new</span> <span class="f">Error</span><span
+                        class="t">(</span><span class="s">"বয়স অবশ্যই সংখ্যা হতে হবে!"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="k">if</span> <span class="t">(</span><span class="n">age</span> <span
+                        class="op">&lt;</span> <span class="nu">0</span><span class="t">) {</span>
+                    <span class="k">throw</span> <span class="k">new</span> <span class="f">RangeError</span><span
+                        class="t">(</span><span class="s">"বয়স ঋণাত্মক হতে পারে না!"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="k">return</span> <span class="s">"বয়স সঠিক: "</span> <span class="op">+</span> <span
+                        class="n">age</span><span class="t">;</span>
+                    <span class="t">}</span>
+
+                    <span class="k">try</span> <span class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="f">checkAge</span><span class="t">(</span><span
+                        class="s">"বিশ"</span><span class="t">));</span> <span class="cm">// Error throw হবে!</span>
+                    <span class="t">} </span><span class="k">catch</span> <span class="t">(</span><span
+                        class="n">e</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"ভুল: "</span> <span class="op">+</span> <span
+                        class="n">e</span><span class="t">.</span><span class="prop">message</span><span
+                        class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// বাস্তব ব্যবহার — JSON parse</span>
+                    <span class="k">try</span> <span class="t">{</span>
+                    <span class="k">const</span> <span class="n">data</span> <span class="op">=</span> <span
+                        class="f">JSON</span><span class="t">.</span><span class="f">parse</span><span
+                        class="t">(</span><span class="s">'{"naam":"রহিম"}'</span><span class="t">);</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">data</span><span class="t">.</span><span
+                        class="prop">naam</span><span class="t">);</span> <span class="cm">// "রহিম"</span>
+                    <span class="t">} </span><span class="k">catch</span> <span class="t">(</span><span
+                        class="n">e</span><span class="t">) {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"Invalid JSON!"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                </div>
+            </div>
+
+            <div class="info"><span class="ico">ℹ️</span><span><strong>Error Types:</strong> SyntaxError (কোড ভুল),
+                    ReferenceError (variable নেই), TypeError (ভুল টাইপে কাজ), RangeError (মান সীমার বাইরে) — catch-এ
+                    <code>error.name</code> দিয়ে জানা যায়।</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 12: Scope & Hoisting
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="scope">
+            <div class="ch-label">CHAPTER 12</div>
+            <h2>Scope ও Hoisting — variable কোথায় বাস করে?</h2>
+            <div class="ch-sub">Global Scope · Function Scope · Block Scope · Hoisting</div>
+
+            <div class="story">
+                <div class="story-tag">🏠 গল্প — বহুতল বাড়ির ঘর</div>
+                <p>
+                    একটা বহুতল বাড়ি কল্পনা করো।<br><br>
+                    <span class="hl">Global Scope</span> — ছাদের উপর রাখা জিনিস। সব ঘর থেকে দেখা যায়।<br><br>
+                    <span class="hl">Function Scope</span> — একটা ঘরের ভেতরের জিনিস। শুধু সেই ঘর থেকে দেখা যায়।<br><br>
+                    <span class="hl">Block Scope</span> — ঘরের ভেতরে আরেকটা ছোট আলমারি। শুধু সেই আলমারির মধ্যে।<br><br>
+                    <span class="hl">Hoisting</span> — JavaScript কোড চালানোর আগে var এবং function declaration-গুলো উপরে
+                    তুলে নেয়!
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">scope-hoisting.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// ===== SCOPE =====</span>
+
+                    <span class="cm">// Global Scope — সব জায়গা থেকে দেখা যায়</span>
+                    <span class="k">let</span> <span class="n">globalVar</span> <span class="op">=</span> <span
+                        class="s">"আমি সবার"</span><span class="t">;</span>
+
+                    <span class="k">function</span> <span class="f">myFunction</span><span class="t">() {</span>
+                    <span class="cm">// Function Scope — শুধু এই function-এর ভেতরে</span>
+                    <span class="k">let</span> <span class="n">localVar</span> <span class="op">=</span> <span
+                        class="s">"শুধু function-এর ভেতরে"</span><span class="t">;</span>
+
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">globalVar</span><span class="t">);</span> <span class="cm">//
+                        ✅ দেখা যায়</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">localVar</span><span class="t">);</span> <span class="cm">// ✅
+                        দেখা যায়</span>
+
+                    <span class="k">if</span> <span class="t">(</span><span class="k">true</span><span class="t">)
+                        {</span>
+                    <span class="cm">// Block Scope — শুধু এই {} ব্লকের ভেতরে</span>
+                    <span class="k">let</span> <span class="n">blockVar</span> <span class="op">=</span> <span
+                        class="s">"শুধু block-এর ভেতরে"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">blockVar</span><span class="t">);</span> <span class="cm">// ✅
+                        দেখা যায়</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// console.log(blockVar); // ❌ ERROR! ব্লকের বাইরে</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// console.log(localVar); // ❌ ERROR! function-এর বাইরে</span>
+
+                    <span class="cm">// ===== HOISTING =====</span>
+
+                    <span class="cm">// function hoisting — আগে call করা যায়!</span>
+                    <span class="f">sayHello</span><span class="t">();</span> <span class="cm">// ✅ কাজ করবে! function
+                        declaration hoisted</span>
+
+                    <span class="k">function</span> <span class="f">sayHello</span><span class="t">() {</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"হ্যালো!"</span><span class="t">);</span>
+                    <span class="t">}</span>
+
+                    <span class="cm">// var hoisting — declare হয় কিন্তু value না</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">x</span><span class="t">);</span> <span class="cm">//
+                        undefined (error না!)</span>
+                    <span class="k">var</span> <span class="n">x</span> <span class="op">=</span> <span
+                        class="nu">5</span><span class="t">;</span>
+
+                    <span class="cm">// let/const hoisting — Temporal Dead Zone (TDZ)</span>
+                    <span class="cm">// console.log(y); // ❌ ReferenceError! (TDZ)</span>
+                    <span class="k">let</span> <span class="n">y</span> <span class="op">=</span> <span
+                        class="nu">10</span><span class="t">;</span>
+                </div>
+            </div>
+
+            <div class="danger"><span class="ico">🚨</span><span><strong>Hoisting ফাঁদ!</strong> var hoisted হয় কিন্তু
+                    value <code>undefined</code> হয়ে থাকে — তাই আগে ব্যবহার করলে ভুল ফলাফল আসে। const এবং let ব্যবহার
+                    করো — এরা TDZ-এ থাকে এবং সঠিক error দেয়।</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 13: setTimeout / setInterval
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="timer">
+            <div class="ch-label">CHAPTER 13</div>
+            <h2>setTimeout ও setInterval — সময় নিয়ে কাজ</h2>
+            <div class="ch-sub">setTimeout · setInterval · clearInterval</div>
+
+            <div class="story">
+                <div class="story-tag">⏰ গল্প — রান্নাঘরের টাইমার</div>
+                <p>
+                    রান্নাঘরে দুটো টাইমার আছে:<br><br>
+                    <span class="hl">setTimeout</span> — ডিম সেদ্ধ হলে একবার বেল বাজাও। (নির্দিষ্ট সময় পরে একবার
+                    কাজ)<br><br>
+                    <span class="hl">setInterval</span> — প্রতি মিনিটে বেল বাজাও ভাত চেক করতে। (বারবার কাজ, একটু পর
+                    পর)<br><br>
+                    <span class="hl">clearInterval</span> — টাইমার বন্ধ করো।
+                </p>
+            </div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">timers.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// setTimeout — একবার, delay পরে</span>
+                    <span class="f">setTimeout</span><span class="t">(() </span><span class="op">=&gt;</span> <span
+                        class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"2 সেকেন্ড পরে চললো! ⏰"</span><span class="t">);</span>
+                    <span class="t">}, </span><span class="nu">2000</span><span class="t">);</span> <span class="cm">//
+                        2000ms = 2 সেকেন্ড</span>
+
+                    <span class="cm">// setInterval — বারবার, নির্দিষ্ট সময় পরপর</span>
+                    <span class="k">let</span> <span class="n">count</span> <span class="op">=</span> <span
+                        class="nu">0</span><span class="t">;</span>
+
+                    <span class="k">const</span> <span class="n">timer</span> <span class="op">=</span> <span
+                        class="f">setInterval</span><span class="t">(() </span><span class="op">=&gt;</span> <span
+                        class="t">{</span>
+                    <span class="n">count</span><span class="op">++</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"গণনা: "</span> <span class="op">+</span> <span
+                        class="n">count</span><span class="t">);</span>
+
+                    <span class="k">if</span> <span class="t">(</span><span class="n">count</span> <span
+                        class="op">===</span> <span class="nu">5</span><span class="t">) {</span>
+                    <span class="f">clearInterval</span><span class="t">(</span><span class="n">timer</span><span
+                        class="t">);</span> <span class="cm">// 5 হলে বন্ধ</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"টাইমার বন্ধ!"</span><span class="t">);</span>
+                    <span class="t">}</span>
+                    <span class="t">}, </span><span class="nu">1000</span><span class="t">);</span> <span class="cm">//
+                        প্রতি 1 সেকেন্ডে</span>
+
+                    <span class="cm">// clearTimeout — setTimeout বাতিল করো</span>
+                    <span class="k">const</span> <span class="n">myTimer</span> <span class="op">=</span> <span
+                        class="f">setTimeout</span><span class="t">(() </span><span class="op">=&gt;</span> <span
+                        class="t">{</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"এটা কখনো চলবে না"</span><span class="t">);</span>
+                    <span class="t">}, </span><span class="nu">5000</span><span class="t">);</span>
+
+                    <span class="f">clearTimeout</span><span class="t">(</span><span class="n">myTimer</span><span
+                        class="t">);</span> <span class="cm">// চালানোর আগেই বাতিল!</span>
+
+                    <span class="cm">// বাস্তব উদাহরণ — ডিজিটাল ঘড়ি</span>
+                    <span class="f">setInterval</span><span class="t">(() </span><span class="op">=&gt;</span> <span
+                        class="t">{</span>
+                    <span class="k">const</span> <span class="n">now</span> <span class="op">=</span> <span
+                        class="k">new</span> <span class="f">Date</span><span class="t">();</span>
+                    <span class="k">const</span> <span class="n">time</span> <span class="op">=</span> <span
+                        class="n">now</span><span class="t">.</span><span class="f">toLocaleTimeString</span><span
+                        class="t">(</span><span class="s">"bn-BD"</span><span class="t">);</span>
+                    <span class="f">document</span><span class="t">.</span><span class="f">getElementById</span><span
+                        class="t">(</span><span class="s">"clock"</span><span class="t">).</span><span
+                        class="prop">textContent</span> <span class="op">=</span> <span class="n">time</span><span
+                        class="t">;</span>
+                    <span class="t">}, </span><span class="nu">1000</span><span class="t">);</span>
+                </div>
+            </div>
+
+            <div class="demo">
+                <h4>⚡ লাইভ ঘড়ি ও কাউন্টডাউন</h4>
+                <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+                    <div>
+                        <div
+                            style="font-size:11px;color:var(--text2);margin-bottom:6px;font-family:'JetBrains Mono',monospace">
+                            বর্তমান সময় (setInterval)</div>
+                        <div id="liveClock"
+                            style="font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--teal);background:var(--code-bg);padding:12px 20px;border-radius:8px;border:1px solid var(--border)">
+                            লোড হচ্ছে...</div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-size:11px;color:var(--text2);margin-bottom:6px;font-family:'JetBrains Mono',monospace">
+                            কাউন্টডাউন (setTimeout)</div>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <input type="number" class="demo-inp" id="cdInp" placeholder="সেকেন্ড" style="width:110px"
+                                value="5" min="1" max="60">
+                            <button class="demo-btn" onclick="startCd()">শুরু</button>
+                            <button class="demo-btn ghost" onclick="stopCd()">বন্ধ</button>
+                        </div>
+                        <div class="demo-out" id="cdOut" style="color:var(--text2);margin-top:8px">👆 সেকেন্ড দিয়ে শুরু
+                            করো</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 14: Ternary & Short Circuit
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap">
+        <div class="chapter fi" id="ternary">
+            <div class="ch-label">CHAPTER 14</div>
+            <h2>Ternary, Nullish Coalescing ও Short Circuit</h2>
+            <div class="ch-sub">? : · ?? · && · ||</div>
+
+            <div class="codeblock">
+                <div class="cb-head">
+                    <div class="dot" style="background:#ff5f57"></div>
+                    <div class="dot" style="background:#febc2e"></div>
+                    <div class="dot" style="background:#28c840"></div><span class="cb-name">modern-operators.js</span>
+                </div>
+                <div class="cb-body"><span class="cm">// ===== TERNARY OPERATOR =====</span>
+                    <span class="cm">// condition ? যদি_সত্য : যদি_মিথ্যা</span>
+                    <span class="k">let</span> <span class="n">boyos</span> <span class="op">=</span> <span
+                        class="nu">20</span><span class="t">;</span>
+
+                    <span class="cm">// if/else পদ্ধতি (লম্বা)</span>
+                    <span class="k">let</span> <span class="n">status1</span><span class="t">;</span>
+                    <span class="k">if</span> <span class="t">(</span><span class="n">boyos</span> <span
+                        class="op">&gt;=</span> <span class="nu">18</span><span class="t">) status1 </span><span
+                        class="op">=</span> <span class="s">"প্রাপ্তবয়স্ক"</span><span class="t">; </span><span
+                        class="k">else</span> <span class="t">status1 </span><span class="op">=</span> <span
+                        class="s">"নাবালক"</span><span class="t">;</span>
+
+                    <span class="cm">// Ternary (সংক্ষিপ্ত)</span>
+                    <span class="k">let</span> <span class="n">status2</span> <span class="op">=</span> <span
+                        class="n">boyos</span> <span class="op">&gt;=</span> <span class="nu">18</span> <span
+                        class="op">?</span> <span class="s">"প্রাপ্তবয়স্ক"</span> <span class="op">:</span> <span
+                        class="s">"নাবালক"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">status2</span><span class="t">);</span> <span class="cm">//
+                        "প্রাপ্তবয়স্ক"</span>
+
+                    <span class="cm">// Nested ternary (একটু সাবধানে!)</span>
+                    <span class="k">let</span> <span class="n">grade</span> <span class="op">=</span> <span
+                        class="n">boyos</span> <span class="op">&gt;=</span> <span class="nu">90</span> <span
+                        class="op">?</span> <span class="s">"A+"</span>
+                    <span class="op">:</span> <span class="n">boyos</span> <span class="op">&gt;=</span> <span
+                        class="nu">80</span> <span class="op">?</span> <span class="s">"A"</span>
+                    <span class="op">:</span> <span class="n">boyos</span> <span class="op">&gt;=</span> <span
+                        class="nu">70</span> <span class="op">?</span> <span class="s">"B"</span> <span
+                        class="op">:</span> <span class="s">"C"</span><span class="t">;</span>
+
+                    <span class="cm">// ===== NULLISH COALESCING (??) =====</span>
+                    <span class="cm">// null বা undefined হলে default দাও</span>
+                    <span class="k">let</span> <span class="n">username</span> <span class="op">=</span> <span
+                        class="k">null</span><span class="t">;</span>
+                    <span class="k">let</span> <span class="n">display</span> <span class="op">=</span> <span
+                        class="n">username</span> <span class="op">??</span> <span class="s">"অতিথি"</span><span
+                        class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">display</span><span class="t">);</span> <span class="cm">//
+                        "অতিথি"</span>
+
+                    <span class="k">let</span> <span class="n">score</span> <span class="op">=</span> <span
+                        class="nu">0</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">score</span> <span class="op">??</span> <span
+                        class="nu">100</span><span class="t">);</span> <span class="cm">// 0 (?? শুধু null/undefined
+                        দেখে)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">score</span> <span class="op">||</span> <span
+                        class="nu">100</span><span class="t">);</span> <span class="cm">// 100 (|| falsy দেখে: 0
+                        falsy!)</span>
+
+                    <span class="cm">// ===== SHORT CIRCUIT =====</span>
+                    <span class="cm">// && — প্রথমটা false হলে থামো</span>
+                    <span class="k">let</span> <span class="n">isLoggedIn</span> <span class="op">=</span> <span
+                        class="k">true</span><span class="t">;</span>
+                    <span class="n">isLoggedIn</span> <span class="op">&amp;&amp;</span> <span
+                        class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"স্বাগতম!"</span><span class="t">);</span> <span class="cm">//
+                        চলবে</span>
+
+                    <span class="k">let</span> <span class="n">isAdmin</span> <span class="op">=</span> <span
+                        class="k">false</span><span class="t">;</span>
+                    <span class="n">isAdmin</span> <span class="op">&amp;&amp;</span> <span
+                        class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="s">"Admin Panel"</span><span class="t">);</span> <span
+                        class="cm">// চলবে না</span>
+
+                    <span class="cm">// || — প্রথমটা true হলে সেটাই নাও</span>
+                    <span class="k">let</span> <span class="n">lang</span> <span class="op">=</span> <span
+                        class="s">""</span> <span class="op">||</span> <span class="s">"Bengali"</span><span
+                        class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">lang</span><span class="t">);</span> <span class="cm">//
+                        "Bengali" (খালি string falsy)</span>
+
+                    <span class="cm">// ===== OPTIONAL CHAINING (?.) =====</span>
+                    <span class="cm">// nested property access করার সময় error এড়াও</span>
+                    <span class="k">const</span> <span class="n">user</span> <span class="op">=</span> <span
+                        class="t">{</span>
+                    <span class="prop">naam</span><span class="t">:</span> <span class="s">"রহিম"</span><span
+                        class="t">,</span>
+                    <span class="prop">address</span><span class="t">:</span> <span class="t">{</span> <span
+                        class="prop">city</span><span class="t">:</span> <span class="s">"ঢাকা"</span> <span
+                        class="t">}</span>
+                    <span class="t">};</span>
+
+                    <span class="cm">// পুরনো — error হতে পারে</span>
+                    <span class="cm">// console.log(user.phone.number); // TypeError!</span>
+
+                    <span class="cm">// Optional chaining — নিরাপদ</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">user</span><span class="t">?.</span><span
+                        class="prop">phone</span><span class="t">?.</span><span class="prop">number</span><span
+                        class="t">);</span> <span class="cm">// undefined (error না!)</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">user</span><span class="t">?.</span><span
+                        class="prop">address</span><span class="t">?.</span><span class="prop">city</span><span
+                        class="t">);</span> <span class="cm">// "ঢাকা"</span>
+
+                    <span class="cm">// ?. + ?? একসাথে</span>
+                    <span class="k">let</span> <span class="n">phone</span> <span class="op">=</span> <span
+                        class="n">user</span><span class="t">?.</span><span class="prop">phone</span><span
+                        class="t">?.</span><span class="prop">number</span> <span class="op">??</span> <span
+                        class="s">"ফোন নেই"</span><span class="t">;</span>
+                    <span class="f">console</span><span class="t">.</span><span class="f">log</span><span
+                        class="t">(</span><span class="n">phone</span><span class="t">);</span> <span class="cm">// "ফোন
+                        নেই"</span>
+                </div>
+            </div>
+
+            <div class="tip"><span class="ico">💡</span><span><strong>?? vs ||:</strong> <code>??</code> শুধু null এবং
+                    undefined দেখে। <code>||</code> যেকোনো falsy value দেখে (0, "", false, null, undefined)। score = 0
+                    থাকলে <code>score ?? 100</code> → 0, কিন্তু <code>score || 100</code> → 100!</span></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     QUICK REFERENCE
+══════════════════════════════════════════ -->
+    <div class="div"></div>
+    <div class="wrap" style="padding-bottom:60px">
+        <div class="chapter fi">
+            <div class="ch-label">QUICK REF</div>
+            <h2>সব একনজরে</h2>
+            <div class="ch-sub">এই Page-এর সব Topics সংক্ষেপে</div>
+
+            <div class="card-grid">
+                <div class="info-card">
+                    <div class="ic-label">IF / ELSE</div>
+                    <code class="ic-code">if (x > 0) { }
+else if (x < 0) { }
+else { }</code>
+                    <div class="ic-desc">শর্ত অনুযায়ী সিদ্ধান্ত</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">SWITCH</div>
+                    <code class="ic-code">switch(val) {
+  case 1: ...; break;
+  default: ...;
+}</code>
+                    <div class="ic-desc">মেনু থেকে বাছাই</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">FOR LOOP</div>
+                    <code class="ic-code">for (let i=0; i&lt;n; i++) { }
+for (let x of arr) { }
+for (let k in obj) { }</code>
+                    <div class="ic-desc">বারবার একই কাজ</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">WHILE</div>
+                    <code class="ic-code">while (condition) { }
+do { } while (condition);</code>
+                    <div class="ic-desc">শর্ত সত্য থাকলে চালাও</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">STRING METHODS</div>
+                    <code class="ic-code">.length  .trim()
+.toUpperCase()
+.includes() .slice()
+.split()  .replace()</code>
+                    <div class="ic-desc">লেখার সাথে কাজ</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">MATH</div>
+                    <code class="ic-code">Math.round/floor/ceil
+Math.max/min/abs
+Math.random() * n + 1</code>
+                    <div class="ic-desc">সংখ্যার হিসাব</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">ARRAY METHODS</div>
+                    <code class="ic-code">arr.map(fn)
+arr.filter(fn)
+arr.reduce(fn, 0)
+arr.find(fn)</code>
+                    <div class="ic-desc">তালিকায় শক্তিশালী কাজ</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">DESTRUCTURING</div>
+                    <code class="ic-code">const [a,b] = arr;
+const {x,y} = obj;</code>
+                    <div class="ic-desc">বাক্স থেকে বের করা</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">SPREAD / REST</div>
+                    <code class="ic-code">[...arr1, ...arr2]
+function f(...args)</code>
+                    <div class="ic-desc">ছড়াও বা একসাথে করো</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">TRY / CATCH</div>
+                    <code class="ic-code">try { }
+catch (err) { }
+finally { }</code>
+                    <div class="ic-desc">Error সামলানো</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">TIMERS</div>
+                    <code class="ic-code">setTimeout(fn, ms)
+setInterval(fn, ms)
+clearInterval(id)</code>
+                    <div class="ic-desc">সময় নিয়ে কাজ</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-label">MODERN OPS</div>
+                    <code class="ic-code">x > 0 ? "+" : "-"
+val ?? "default"
+obj?.prop?.deep</code>
+                    <div class="ic-desc">আধুনিক সংক্ষিপ্ত পদ্ধতি</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        JavaScript — বাদ পড়া Topics &nbsp;|&nbsp; <span>Part 2</span> &nbsp;|&nbsp; গল্পে গল্পে, বাংলায় 💪
+    </footer>
+
+    <script>
+        // ── Scroll Animations ──
+        const obs = new IntersectionObserver(els => {
+            els.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.fi').forEach(e => obs.observe(e));
+
+        // ── Grade Calculator (ch1) ──
+        function calcGrade() {
+            const m = parseInt(document.getElementById('markInp').value);
+            const out = document.getElementById('gradeOut');
+            if (isNaN(m) || m < 0 || m > 100) {
+                out.textContent = '⚠️ ০ থেকে ১০০-এর মধ্যে লেখো'; out.style.color = '#f59e0b'; return;
+            }
+            let grade, msg, color;
+            if (m >= 90) { grade = 'A+'; msg = 'অসাধারণ! 🌟'; color = '#f59e0b'; }
+            else if (m >= 80) { grade = 'A'; msg = 'চমৎকার! 🎯'; color = '#00d4aa'; }
+            else if (m >= 70) { grade = 'B'; msg = 'ভালো করেছো! 👍'; color = '#38bdf8'; }
+            else if (m >= 60) { grade = 'C'; msg = 'আরেকটু চেষ্টা!'; color = '#a78bfa'; }
+            else { grade = 'F'; msg = 'হাল ছেড়ো না! 💪'; color = '#f43f5e'; }
+            out.innerHTML = `<span style="font-size:28px;color:${color};margin-right:12px">${grade}</span>${m} নম্বর — ${msg}`;
+            out.style.color = color;
+        }
+        document.getElementById('markInp').addEventListener('keydown', e => { if (e.key === 'Enter') calcGrade(); });
+
+        // ── For Loop Sum (ch3) ──
+        function calcSum() {
+            const n = parseInt(document.getElementById('sumN').value);
+            const out = document.getElementById('sumOut');
+            if (isNaN(n) || n < 1) { out.textContent = '⚠️ ধনাত্মক সংখ্যা দাও'; out.style.color = '#f59e0b'; return; }
+            let sum = 0;
+            for (let i = 1; i <= n; i++) sum += i;
+            out.innerHTML = `১ থেকে <strong style="color:var(--teal)">${n}</strong> পর্যন্ত যোগফল = <strong style="color:var(--amber);font-size:20px">${sum}</strong>`;
+            out.style.color = 'var(--text)';
+        }
+        document.getElementById('sumN').addEventListener('keydown', e => { if (e.key === 'Enter') calcSum(); });
+
+        // ── String Demo (ch6) ──
+        function strDemo(type) {
+            const val = document.getElementById('strInp').value;
+            const out = document.getElementById('strOut');
+            if (!val) { out.textContent = '⚠️ আগে কিছু লেখো'; out.style.color = '#f59e0b'; return; }
+            if (type === 'upper') {
+                out.innerHTML = `toUpperCase: <strong style="color:var(--teal)">${val.toUpperCase()}</strong>`;
+            } else if (type === 'len') {
+                out.innerHTML = `length: <strong style="color:var(--amber);font-size:24px">${val.length}</strong> character`;
+            } else {
+                const rev = val.split('').reverse().join('');
+                out.innerHTML = `উল্টো: <strong style="color:var(--violet)">${rev}</strong>`;
+            }
+            out.style.color = 'var(--text)';
+        }
+
+        // ── Dice (ch7) ──
+        const diceEmoji = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        function rollDice() {
+            const d = Math.floor(Math.random() * 6) + 1;
+            const el = document.getElementById('diceOut');
+            el.innerHTML = `${diceEmoji[d]} <span style="color:var(--teal);font-size:20px;margin-left:12px">পড়েছে: ${d}</span>`;
+            el.style.transform = 'scale(1.2)';
+            setTimeout(() => el.style.transform = 'scale(1)', 200);
+        }
+
+        // ── Live Clock (ch13) ──
+        setInterval(() => {
+            const t = new Date().toLocaleTimeString('en-US');
+            document.getElementById('liveClock').textContent = t;
+        }, 1000);
+
+        // ── Countdown ──
+        let cdTimer = null;
+        let cdInterval = null;
+        function startCd() {
+            if (cdTimer) { clearInterval(cdTimer); }
+            let s = parseInt(document.getElementById('cdInp').value) || 5;
+            const out = document.getElementById('cdOut');
+            out.style.color = 'var(--teal)';
+            cdTimer = setInterval(() => {
+                if (s <= 0) {
+                    clearInterval(cdTimer); cdTimer = null;
+                    out.textContent = '🎉 সময় শেষ!'; out.style.color = 'var(--amber)'; return;
+                }
+                const pct = Math.max(0, (s / parseInt(document.getElementById('cdInp').value)) * 100);
+                out.innerHTML = `⏳ <strong style="font-size:22px;color:var(--teal)">${s}</strong> সেকেন্ড বাকি`;
+                s--;
+            }, 1000);
+        }
+        function stopCd() {
+            if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+            const out = document.getElementById('cdOut');
+            out.textContent = '⏹️ বন্ধ করা হয়েছে'; out.style.color = 'var(--text2)';
+        }
+    </script>
+</body>
+
+</html>

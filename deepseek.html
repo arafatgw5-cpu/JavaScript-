@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript শেখার গল্প 🚀</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #1c2128;
+            --border: #30363d;
+            --accent: #f7c948;
+            --accent2: #58a6ff;
+            --accent3: #7ee787;
+            --accent4: #ff7b72;
+            --accent5: #d2a8ff;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --font: 'Hind Siliguri', sans-serif;
+            --code: 'Fira Code', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a2a4a 0%, var(--bg) 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(247, 201, 72, 0.06) 0%, transparent 70%);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(247, 201, 72, 0.1);
+            border: 1px solid rgba(247, 201, 72, 0.3);
+            color: var(--accent);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            animation: fadeDown 0.6s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.7s ease 0.1s both;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.7s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeUp 0.7s ease 0.3s both;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(247, 201, 72, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 17, 23, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        /* MAIN LAYOUT */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* CHAPTER */
+        .chapter {
+            margin-bottom: 5rem;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-num {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .chapter h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .chapter-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* STORY BOX */
+        .story {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.05), rgba(88, 166, 255, 0.02));
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-left: 4px solid var(--accent2);
+            border-radius: 0 12px 12px 0;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-size: 0.97rem;
+        }
+
+        .story-label {
+            color: var(--accent2);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* INFO BOX */
+        .info {
+            background: rgba(126, 231, 135, 0.05);
+            border: 1px solid rgba(126, 231, 135, 0.2);
+            border-left: 4px solid var(--accent3);
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+        }
+
+        .info-label {
+            color: var(--accent3);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* WARN BOX */
+        .warn {
+            background: rgba(255, 123, 114, 0.05);
+            border: 1px solid rgba(255, 123, 114, 0.2);
+            border-left: 4px solid var(--accent4);
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+        }
+
+        .warn-label {
+            color: var(--accent4);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* TIP BOX */
+        .tip {
+            background: rgba(247, 201, 72, 0.05);
+            border: 1px solid rgba(247, 201, 72, 0.2);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+        }
+
+        .tip-label {
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* CODE */
+        .code-block {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-title {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-family: var(--code);
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ff5f57;
+        }
+
+        .dot-y {
+            background: #febc2e;
+        }
+
+        .dot-g {
+            background: #28c840;
+        }
+
+        pre {
+            padding: 1.2rem 1.5rem;
+            overflow-x: auto;
+            font-family: var(--code);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .c-kw {
+            color: #ff7b72;
+        }
+
+        /* keywords */
+        .c-str {
+            color: #a5d6ff;
+        }
+
+        /* strings */
+        .c-num {
+            color: #79c0ff;
+        }
+
+        /* numbers */
+        .c-fn {
+            color: #d2a8ff;
+        }
+
+        /* functions */
+        .c-var {
+            color: #ffa657;
+        }
+
+        /* variables */
+        .c-cmt {
+            color: #8b949e;
+            font-style: italic;
+        }
+
+        /* comments */
+        .c-op {
+            color: #ff7b72;
+        }
+
+        /* operators */
+        .c-obj {
+            color: #7ee787;
+        }
+
+        /* objects/props */
+        .c-bool {
+            color: #79c0ff;
+        }
+
+        /* bool */
+
+        /* INTERACTIVE DEMO */
+        .demo-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-title {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .demo-title::before {
+            content: '▶';
+        }
+
+        /* PROBLEM BOX */
+        .problem {
+            background: linear-gradient(135deg, rgba(210, 168, 255, 0.08), rgba(210, 168, 255, 0.03));
+            border: 1px solid rgba(210, 168, 255, 0.25);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .problem-label {
+            color: var(--accent5);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .problem h4 {
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* YOUR PROBLEM */
+        .your-problem {
+            background: linear-gradient(135deg, rgba(247, 201, 72, 0.1), rgba(247, 201, 72, 0.03));
+            border: 2px solid rgba(247, 201, 72, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .your-problem h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .your-problem p {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        /* SEPARATOR */
+        .sep {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 3rem 0;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--surface);
+            color: var(--accent);
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        td:first-child {
+            color: var(--text);
+            font-family: var(--code);
+            font-size: 0.85rem;
+        }
+
+        tr:hover td {
+            background: var(--surface2);
+        }
+
+        /* LIVE DEMO */
+        #live-demo {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        #live-demo h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .demo-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0;
+        }
+
+        .demo-tab {
+            padding: 8px 16px;
+            border-radius: 8px 8px 0 0;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .demo-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .demo-panel {
+            display: none;
+        }
+
+        .demo-panel.active {
+            display: block;
+        }
+
+        .demo-input {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .demo-input:focus {
+            border-color: var(--accent2);
+        }
+
+        .demo-btn {
+            padding: 10px 22px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0.3rem 0.3rem 0.3rem 0;
+        }
+
+        .demo-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .demo-btn.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .demo-output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: var(--code);
+            font-size: 0.88rem;
+            min-height: 60px;
+            color: var(--accent3);
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        /* DYNAMIC WEBSITE DEMO */
+        #dynamic-site {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        #dynamic-site .site-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        #dynamic-site .site-header h2 {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        #dynamic-site .site-header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .site-body {
+            padding: 2rem;
+            background: var(--surface);
+        }
+
+        .task-input-area {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        #taskInput {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #taskInput:focus {
+            border-color: var(--accent);
+        }
+
+        #addBtn {
+            padding: 12px 22px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #addBtn:hover {
+            opacity: 0.85;
+        }
+
+        #taskList {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 14px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            transition: all 0.3s;
+            animation: slideIn 0.3s ease;
+        }
+
+        .task-item.done {
+            opacity: 0.5;
+        }
+
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-check.checked {
+            background: var(--accent3);
+            border-color: var(--accent3);
+            color: #000;
+            font-size: 0.7rem;
+        }
+
+        .task-text {
+            flex: 1;
+        }
+
+        .task-delete {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .task-delete:hover {
+            color: var(--accent4);
+            background: rgba(255, 123, 114, 0.1);
+        }
+
+        .task-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 16px;
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* QUIZ */
+        #quiz-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        #quiz-section h3 {
+            color: var(--accent5);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-q {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-q p {
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .quiz-opt {
+            padding: 8px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font);
+            color: var(--text);
+            font-size: 0.9rem;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .quiz-opt.correct {
+            background: rgba(126, 231, 135, 0.1);
+            border-color: var(--accent3);
+            color: var(--accent3);
+        }
+
+        .quiz-opt.wrong {
+            background: rgba(255, 123, 114, 0.1);
+            border-color: var(--accent4);
+            color: var(--accent4);
+        }
+
+        #quiz-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(247, 201, 72, 0.1);
+            border: 1px solid rgba(247, 201, 72, 0.3);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            pre {
+                font-size: 0.78rem;
+            }
+        }
+
+        /* PROGRESS */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 999;
+            transition: transform 0.1s;
+        }
+
+        p {
+            margin: 0.8rem 0;
+        }
+
+        h3 {
+            color: var(--accent2);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        code {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: var(--code);
+            font-size: 0.85em;
+            color: var(--accent5);
+        }
+
+        ul,
+        ol {
+            padding-left: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin: 0.4rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">📖 বাংলা ডকুমেন্টারি</div>
+        <h1>JavaScript শেখার <span>গল্প</span></h1>
+        <p>রাফির সাথে JavaScript শিখি — শুরু থেকে DOM পর্যন্ত, গল্পের মাধ্যমে!</p>
+        <div class="hero-btns">
+            <a href="#chapter1" class="btn btn-primary">শুরু করো 🚀</a>
+            <a href="#dynamic-site" class="btn btn-outline">Live Demo দেখো</a>
+        </div>
+    </section>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-logo">JS গল্প 📚</div>
+            <ul class="nav-links">
+                <li><a href="#chapter1">Variables</a></li>
+                <li><a href="#chapter2">Data Types</a></li>
+                <li><a href="#chapter3">Operators</a></li>
+                <li><a href="#chapter4">If/Else</a></li>
+                <li><a href="#chapter5">Loops</a></li>
+                <li><a href="#chapter6">Functions</a></li>
+                <li><a href="#chapter7">Array</a></li>
+                <li><a href="#chapter8">Object</a></li>
+                <li><a href="#chapter9">DOM</a></li>
+                <li><a href="#chapter10">Events</a></li>
+                <li><a href="#dynamic-site">Live App</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ===== CHAPTER 1: VARIABLES ===== -->
+        <div class="chapter" id="chapter1">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(247,201,72,0.15);color:var(--accent)">1</div>
+                <div>
+                    <h2>Variables — পরিচয় পর্ব</h2>
+                    <div class="chapter-sub">let, const, var এর গল্প</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফি একটা ছোট দোকান দিয়েছে। দোকানে তিন ধরনের বাক্স আছে:</p>
+                <p>🟡 <strong>var</strong> — পুরনো বাক্স, যে কোনো সময় বদলানো যায়, একটু ঝামেলার।</p>
+                <p>🔵 <strong>let</strong> — আধুনিক বাক্স, বদলানো যায় কিন্তু নির্দিষ্ট জায়গায় থাকে।</p>
+                <p>🟢 <strong>const</strong> — সিলগালা বাক্স, একবার রাখলে আর পরিবর্তন করা যায় না।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">variables.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. var — পুরনো (এখন কম ব্যবহার হয়)</span>
+<span class="c-kw">var</span> <span class="c-var">name</span> = <span class="c-str">"রাফি"</span>;
+<span class="c-var">name</span> = <span class="c-str">"করিম"</span>; <span class="c-cmt">// OK, বদলানো যায়</span>
+
+<span class="c-cmt">// ২. let — পরিবর্তনযোগ্য (আধুনিক)</span>
+<span class="c-kw">let</span> <span class="c-var">age</span> = <span class="c-num">20</span>;
+<span class="c-var">age</span> = <span class="c-num">21</span>; <span class="c-cmt">// OK</span>
+
+<span class="c-cmt">// ৩. const — পরিবর্তনহীন</span>
+<span class="c-kw">const</span> <span class="c-var">PI</span> = <span class="c-num">3.14159</span>;
+<span class="c-cmt">// PI = 3; ❌ Error! const বদলানো যায় না</span>
+
+<span class="c-cmt">// ✅ Best Practice: সবসময় const দিয়ে শুরু করো</span>
+<span class="c-cmt">// পরিবর্তন লাগলে let ব্যবহার করো</span>
+<span class="c-kw">const</span> <span class="c-var">shopName</span> = <span class="c-str">"রাফির দোকান"</span>;
+<span class="c-kw">let</span> <span class="c-var">stock</span> = <span class="c-num">100</span>;
+<span class="c-var">stock</span> = <span class="c-num">95</span>; <span class="c-cmt">// ৫টা বিক্রি হলো</span></pre>
+            </div>
+
+            <div class="warn">
+                <div class="warn-label">⚠️ গুরুত্বপূর্ণ পার্থক্য</div>
+                <table>
+                    <tr>
+                        <th>বিষয়</th>
+                        <th>var</th>
+                        <th>let</th>
+                        <th>const</th>
+                    </tr>
+                    <tr>
+                        <td>বদলানো যায়?</td>
+                        <td>✅ হ্যাঁ</td>
+                        <td>✅ হ্যাঁ</td>
+                        <td>❌ না</td>
+                    </tr>
+                    <tr>
+                        <td>Scope</td>
+                        <td>Function</td>
+                        <td>Block</td>
+                        <td>Block</td>
+                    </tr>
+                    <tr>
+                        <td>Hoisting</td>
+                        <td>undefined</td>
+                        <td>Error</td>
+                        <td>Error</td>
+                    </tr>
+                    <tr>
+                        <td>আজকাল ব্যবহার</td>
+                        <td>❌ এড়িয়ে চলো</td>
+                        <td>✅ হ্যাঁ</td>
+                        <td>✅ সেরা</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="tip">
+                <div class="tip-label">💡 Trick to Remember</div>
+                <p><strong>const</strong> = constant = স্থির। <strong>let</strong> = let it change = পরিবর্তনযোগ্য।</p>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 2: DATA TYPES ===== -->
+        <div class="chapter" id="chapter2">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(88,166,255,0.15);color:var(--accent2)">2</div>
+                <div>
+                    <h2>Data Types — ডেটার রকমফের</h2>
+                    <div class="chapter-sub">String, Number, Boolean, Null, Undefined, Array, Object</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির দোকানে বিভিন্ন ধরনের জিনিস আছে। প্রতিটার ধরন আলাদা — কিছু সংখ্যা, কিছু নাম, কিছু হ্যাঁ/না, কিছু
+                    তালিকা। JavaScript-ও ঠিক এভাবে ডেটা চেনে।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">data-types.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. String — লেখা/টেক্সট</span>
+<span class="c-kw">let</span> <span class="c-var">name</span> = <span class="c-str">"রাফি"</span>;         <span class="c-cmt">// double quote</span>
+<span class="c-kw">let</span> <span class="c-var">city</span> = <span class="c-str">'ঢাকা'</span>;         <span class="c-cmt">// single quote</span>
+<span class="c-kw">let</span> <span class="c-var">msg</span> = <span class="c-str">`হ্যালো ${name}`</span>; <span class="c-cmt">// template literal (সেরা!)</span>
+
+<span class="c-cmt">// ২. Number — সংখ্যা</span>
+<span class="c-kw">let</span> <span class="c-var">price</span> = <span class="c-num">150</span>;
+<span class="c-kw">let</span> <span class="c-var">discount</span> = <span class="c-num">12.5</span>;
+
+<span class="c-cmt">// ৩. Boolean — হ্যাঁ/না</span>
+<span class="c-kw">let</span> <span class="c-var">isOpen</span> = <span class="c-bool">true</span>;
+<span class="c-kw">let</span> <span class="c-var">isSold</span> = <span class="c-bool">false</span>;
+
+<span class="c-cmt">// ৪. Undefined — এখনো দেওয়া হয়নি</span>
+<span class="c-kw">let</span> <span class="c-var">phone</span>; <span class="c-cmt">// undefined</span>
+
+<span class="c-cmt">// ৫. Null — ইচ্ছাকৃতভাবে খালি</span>
+<span class="c-kw">let</span> <span class="c-var">coupon</span> = <span class="c-bool">null</span>;
+
+<span class="c-cmt">// ৬. typeof — ডেটা টাইপ চেক করতে</span>
+console.<span class="c-fn">log</span>(<span class="c-kw">typeof</span> <span class="c-var">name</span>);     <span class="c-cmt">// "string"</span>
+console.<span class="c-fn">log</span>(<span class="c-kw">typeof</span> <span class="c-var">price</span>);    <span class="c-cmt">// "number"</span>
+console.<span class="c-fn">log</span>(<span class="c-kw">typeof</span> <span class="c-var">isOpen</span>);   <span class="c-cmt">// "boolean"</span>
+console.<span class="c-fn">log</span>(<span class="c-kw">typeof</span> <span class="c-var">phone</span>);    <span class="c-cmt">// "undefined"</span></pre>
+            </div>
+
+            <div class="info">
+                <div class="info-label">✅ String এর কাজকর্ম</div>
+                <pre
+                    style="background:transparent;padding:0;font-size:0.85rem"><span class="c-kw">let</span> <span class="c-var">str</span> = <span class="c-str">"JavaScript"</span>;
+<span class="c-var">str</span>.<span class="c-fn">length</span>          <span class="c-cmt">// 10</span>
+<span class="c-var">str</span>.<span class="c-fn">toUpperCase()</span>   <span class="c-cmt">// "JAVASCRIPT"</span>
+<span class="c-var">str</span>.<span class="c-fn">toLowerCase()</span>   <span class="c-cmt">// "javascript"</span>
+<span class="c-var">str</span>.<span class="c-fn">includes</span>(<span class="c-str">"Script"</span>) <span class="c-cmt">// true</span>
+<span class="c-var">str</span>.<span class="c-fn">slice</span>(<span class="c-num">0</span>, <span class="c-num">4</span>)    <span class="c-cmt">// "Java"</span>
+<span class="c-var">str</span>.<span class="c-fn">split</span>(<span class="c-str">"a"</span>)     <span class="c-cmt">// ["J", "v", "Script"]</span></pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 3: OPERATORS ===== -->
+        <div class="chapter" id="chapter3">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(126,231,135,0.15);color:var(--accent3)">3</div>
+                <div>
+                    <h2>Operators — হিসাব-নিকাশ</h2>
+                    <div class="chapter-sub">Arithmetic, Comparison, Logical, Ternary</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির দোকানে ক্যাশ রেজিস্টার আছে। সেই রেজিস্টার দিয়ে সে যোগ-বিয়োগ করে, দুটো দাম তুলনা করে, এবং শর্ত
+                    মিলিয়ে ছাড় দেয়।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">operators.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. Arithmetic Operators (গাণিতিক)</span>
+<span class="c-kw">let</span> <span class="c-var">a</span> = <span class="c-num">10</span>, <span class="c-var">b</span> = <span class="c-num">3</span>;
+<span class="c-var">a</span> <span class="c-op">+</span> <span class="c-var">b</span>   <span class="c-cmt">// 13 — যোগ</span>
+<span class="c-var">a</span> <span class="c-op">-</span> <span class="c-var">b</span>   <span class="c-cmt">// 7  — বিয়োগ</span>
+<span class="c-var">a</span> <span class="c-op">*</span> <span class="c-var">b</span>   <span class="c-cmt">// 30 — গুণ</span>
+<span class="c-var">a</span> <span class="c-op">/</span> <span class="c-var">b</span>   <span class="c-cmt">// 3.33 — ভাগ</span>
+<span class="c-var">a</span> <span class="c-op">%</span> <span class="c-var">b</span>   <span class="c-cmt">// 1  — ভাগশেষ (Modulo)</span>
+<span class="c-var">a</span> <span class="c-op">**</span> <span class="c-var">b</span>  <span class="c-cmt">// 1000 — ঘাত (Power)</span>
+
+<span class="c-cmt">// ২. Comparison Operators (তুলনা)</span>
+<span class="c-num">5</span> <span class="c-op">==</span> <span class="c-str">"5"</span>   <span class="c-cmt">// true  (শুধু মান দেখে)</span>
+<span class="c-num">5</span> <span class="c-op">===</span> <span class="c-str">"5"</span>  <span class="c-cmt">// false (মান + টাইপ দেখে) ✅ এটা ব্যবহার করো</span>
+<span class="c-num">5</span> <span class="c-op">!=</span> <span class="c-num">3</span>    <span class="c-cmt">// true</span>
+<span class="c-num">5</span> <span class="c-op">!==</span> <span class="c-str">"5"</span> <span class="c-cmt">// true</span>
+<span class="c-num">10</span> <span class="c-op">></span> <span class="c-num">5</span>   <span class="c-cmt">// true</span>
+<span class="c-num">10</span> <span class="c-op">>=</span> <span class="c-num">10</span>  <span class="c-cmt">// true</span>
+
+<span class="c-cmt">// ৩. Logical Operators (যুক্তি)</span>
+<span class="c-bool">true</span> <span class="c-op">&&</span> <span class="c-bool">false</span>  <span class="c-cmt">// false — AND (দুটোই true হতে হবে)</span>
+<span class="c-bool">true</span> <span class="c-op">||</span> <span class="c-bool">false</span>  <span class="c-cmt">// true  — OR (একটা true হলেই হবে)</span>
+<span class="c-op">!</span><span class="c-bool">true</span>          <span class="c-cmt">// false — NOT (উল্টো করে)</span>
+
+<span class="c-cmt">// ৪. Ternary Operator (শর্ত ? হ্যাঁ : না)</span>
+<span class="c-kw">let</span> <span class="c-var">age</span> = <span class="c-num">18</span>;
+<span class="c-kw">let</span> <span class="c-var">status</span> = <span class="c-var">age</span> <span class="c-op">>=</span> <span class="c-num">18</span> <span class="c-op">?</span> <span class="c-str">"প্রাপ্তবয়স্ক"</span> <span class="c-op">:</span> <span class="c-str">"নাবালক"</span>;
+console.<span class="c-fn">log</span>(<span class="c-var">status</span>); <span class="c-cmt">// "প্রাপ্তবয়স্ক"</span></pre>
+            </div>
+
+            <div class="tip">
+                <div class="tip-label">💡 মনে রাখো</div>
+                <p><code>==</code> vs <code>===</code>: সবসময় <strong>===</strong> ব্যবহার করো কারণ এটা টাইপও চেক করে।
+                </p>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 4: IF/ELSE ===== -->
+        <div class="chapter" id="chapter4">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(255,123,114,0.15);color:var(--accent4)">4</div>
+                <div>
+                    <h2>If/Else — সিদ্ধান্ত নেওয়া</h2>
+                    <div class="chapter-sub">if, else if, else, switch</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির দোকানে একটা নিয়ম আছে: যদি কেউ ৫০০ টাকার বেশি কিনে, তাহলে ১০% ছাড়। ৩০০ টাকার বেশি হলে ৫% ছাড়।
+                    নয়তো কোনো ছাড় নেই। এটাই if/else!</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">conditions.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. সাধারণ if/else</span>
+<span class="c-kw">let</span> <span class="c-var">total</span> = <span class="c-num">600</span>;
+<span class="c-kw">let</span> <span class="c-var">discount</span> = <span class="c-num">0</span>;
+
+<span class="c-kw">if</span> (<span class="c-var">total</span> <span class="c-op">>=</span> <span class="c-num">500</span>) {
+  <span class="c-var">discount</span> = <span class="c-num">10</span>;
+  console.<span class="c-fn">log</span>(<span class="c-str">"১০% ছাড়!"</span>);
+} <span class="c-kw">else if</span> (<span class="c-var">total</span> <span class="c-op">>=</span> <span class="c-num">300</span>) {
+  <span class="c-var">discount</span> = <span class="c-num">5</span>;
+  console.<span class="c-fn">log</span>(<span class="c-str">"৫% ছাড়!"</span>);
+} <span class="c-kw">else</span> {
+  console.<span class="c-fn">log</span>(<span class="c-str">"কোনো ছাড় নেই।"</span>);
+}
+
+<span class="c-cmt">// ২. Switch (একই ভেরিয়েবল বারবার চেক)</span>
+<span class="c-kw">let</span> <span class="c-var">day</span> = <span class="c-str">"শুক্রবার"</span>;
+<span class="c-kw">switch</span> (<span class="c-var">day</span>) {
+  <span class="c-kw">case</span> <span class="c-str">"শুক্রবার"</span>:
+    console.<span class="c-fn">log</span>(<span class="c-str">"ছুটির দিন!"</span>);
+    <span class="c-kw">break</span>;
+  <span class="c-kw">case</span> <span class="c-str">"শনিবার"</span>:
+    console.<span class="c-fn">log</span>(<span class="c-str">"হাফ ডে"</span>);
+    <span class="c-kw">break</span>;
+  <span class="c-kw">default</span>:
+    console.<span class="c-fn">log</span>(<span class="c-str">"কাজের দিন"</span>);
+}</pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 5: LOOPS ===== -->
+        <div class="chapter" id="chapter5">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(210,168,255,0.15);color:var(--accent5)">5</div>
+                <div>
+                    <h2>Loops — বারবার করা</h2>
+                    <div class="chapter-sub">for, while, do-while, for...of, for...in</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফিকে তার দোকানের ১০০টা পণ্যের দাম লিস্ট করতে হবে। একটা একটা করে লিখলে সময় নষ্ট! তাই সে Loop
+                    ব্যবহার করে — কম্পিউটার নিজেই বারবার কাজটা করে।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">loops.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. for loop — কতবার চলবে জানা থাকলে</span>
+<span class="c-kw">for</span> (<span class="c-kw">let</span> <span class="c-var">i</span> = <span class="c-num">1</span>; <span class="c-var">i</span> <span class="c-op"><=</span> <span class="c-num">5</span>; <span class="c-var">i</span>++) {
+  console.<span class="c-fn">log</span>(<span class="c-str">`পণ্য নম্বর: ${i}`</span>);
+}
+
+<span class="c-cmt">// ২. while loop — শর্ত পূরণ হলে চলে</span>
+<span class="c-kw">let</span> <span class="c-var">stock</span> = <span class="c-num">3</span>;
+<span class="c-kw">while</span> (<span class="c-var">stock</span> <span class="c-op">></span> <span class="c-num">0</span>) {
+  console.<span class="c-fn">log</span>(<span class="c-str">`স্টক আছে: ${stock}`</span>);
+  <span class="c-var">stock</span><span class="c-op">--</span>;
+}
+
+<span class="c-cmt">// ৩. for...of — Array তে চলে (সেরা!)</span>
+<span class="c-kw">const</span> <span class="c-var">items</span> = [<span class="c-str">"আম"</span>, <span class="c-str">"কলা"</span>, <span class="c-str">"আনারস"</span>];
+<span class="c-kw">for</span> (<span class="c-kw">const</span> <span class="c-var">item</span> <span class="c-kw">of</span> <span class="c-var">items</span>) {
+  console.<span class="c-fn">log</span>(<span class="c-str">`ফল: ${item}`</span>);
+}
+
+<span class="c-cmt">// ৪. for...in — Object এর key তে চলে</span>
+<span class="c-kw">const</span> <span class="c-var">product</span> = { <span class="c-obj">name</span>: <span class="c-str">"চা"</span>, <span class="c-obj">price</span>: <span class="c-num">20</span> };
+<span class="c-kw">for</span> (<span class="c-kw">const</span> <span class="c-var">key</span> <span class="c-kw">in</span> <span class="c-var">product</span>) {
+  console.<span class="c-fn">log</span>(<span class="c-str">`${key}: ${product[key]}`</span>);
+}
+
+<span class="c-cmt">// ৫. break & continue</span>
+<span class="c-kw">for</span> (<span class="c-kw">let</span> <span class="c-var">i</span> = <span class="c-num">1</span>; <span class="c-var">i</span> <span class="c-op"><=</span> <span class="c-num">10</span>; <span class="c-var">i</span>++) {
+  <span class="c-kw">if</span> (<span class="c-var">i</span> <span class="c-op">===</span> <span class="c-num">5</span>) <span class="c-kw">break</span>;    <span class="c-cmt">// ৫ পেলে থামো</span>
+  <span class="c-kw">if</span> (<span class="c-var">i</span> <span class="c-op">%</span> <span class="c-num">2</span> <span class="c-op">===</span> <span class="c-num">0</span>) <span class="c-kw">continue</span>; <span class="c-cmt">// জোড় হলে skip</span>
+  console.<span class="c-fn">log</span>(<span class="c-var">i</span>); <span class="c-cmt">// শুধু বিজোড়: 1, 3</span>
+}</pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 6: FUNCTIONS ===== -->
+        <div class="chapter" id="chapter6">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(247,201,72,0.15);color:var(--accent)">6</div>
+                <div>
+                    <h2>Functions — কাজের মেশিন</h2>
+                    <div class="chapter-sub">Function Declaration, Expression, Arrow Function</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির দোকানে একটা বিল তৈরির মেশিন আছে। একবার মেশিন বানালে বারবার ব্যবহার করা যায়। JavaScript-এ এই
+                    মেশিনকেই Function বলে।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">functions.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. Function Declaration</span>
+<span class="c-kw">function</span> <span class="c-fn">greet</span>(<span class="c-var">name</span>) {
+  <span class="c-kw">return</span> <span class="c-str">`হ্যালো, ${name}!`</span>;
+}
+console.<span class="c-fn">log</span>(<span class="c-fn">greet</span>(<span class="c-str">"রাফি"</span>)); <span class="c-cmt">// "হ্যালো, রাফি!"</span>
+
+<span class="c-cmt">// ২. Default Parameter</span>
+<span class="c-kw">function</span> <span class="c-fn">discount</span>(<span class="c-var">price</span>, <span class="c-var">percent</span> = <span class="c-num">10</span>) {
+  <span class="c-kw">return</span> <span class="c-var">price</span> <span class="c-op">-</span> (<span class="c-var">price</span> <span class="c-op">*</span> <span class="c-var">percent</span> / <span class="c-num">100</span>);
+}
+<span class="c-fn">discount</span>(<span class="c-num">500</span>);     <span class="c-cmt">// 450 (১০% ডিফল্ট)</span>
+<span class="c-fn">discount</span>(<span class="c-num">500</span>, <span class="c-num">20</span>); <span class="c-cmt">// 400 (২০%)</span>
+
+<span class="c-cmt">// ৩. Arrow Function (আধুনিক, সংক্ষিপ্ত)</span>
+<span class="c-kw">const</span> <span class="c-fn">add</span> = (<span class="c-var">a</span>, <span class="c-var">b</span>) <span class="c-op">=></span> <span class="c-var">a</span> <span class="c-op">+</span> <span class="c-var">b</span>;
+<span class="c-fn">add</span>(<span class="c-num">5</span>, <span class="c-num">3</span>); <span class="c-cmt">// 8</span>
+
+<span class="c-cmt">// ৪. Function Expression</span>
+<span class="c-kw">const</span> <span class="c-fn">multiply</span> = <span class="c-kw">function</span>(<span class="c-var">a</span>, <span class="c-var">b</span>) {
+  <span class="c-kw">return</span> <span class="c-var">a</span> <span class="c-op">*</span> <span class="c-var">b</span>;
+};
+
+<span class="c-cmt">// ৫. বিল তৈরির ফাংশন</span>
+<span class="c-kw">function</span> <span class="c-fn">generateBill</span>(<span class="c-var">items</span>) {
+  <span class="c-kw">let</span> <span class="c-var">total</span> = <span class="c-num">0</span>;
+  <span class="c-kw">for</span> (<span class="c-kw">const</span> <span class="c-var">item</span> <span class="c-kw">of</span> <span class="c-var">items</span>) {
+    <span class="c-var">total</span> <span class="c-op">+=</span> <span class="c-var">item</span>.<span class="c-obj">price</span>;
+  }
+  <span class="c-kw">return</span> <span class="c-var">total</span>;
+}
+
+<span class="c-kw">const</span> <span class="c-var">cart</span> = [
+  { <span class="c-obj">name</span>: <span class="c-str">"চা"</span>, <span class="c-obj">price</span>: <span class="c-num">20</span> },
+  { <span class="c-obj">name</span>: <span class="c-str">"বিস্কুট"</span>, <span class="c-obj">price</span>: <span class="c-num">35</span> }
+];
+console.<span class="c-fn">log</span>(<span class="c-fn">generateBill</span>(<span class="c-var">cart</span>)); <span class="c-cmt">// 55</span></pre>
+            </div>
+
+            <div class="tip">
+                <div class="tip-label">💡 Arrow vs Normal Function</div>
+                <p>Arrow function-এ নিজস্ব <code>this</code> নেই। Object method-এ normal function, বাকি সব জায়গায়
+                    arrow function ব্যবহার করো।</p>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 7: ARRAY ===== -->
+        <div class="chapter" id="chapter7">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(88,166,255,0.15);color:var(--accent2)">7</div>
+                <div>
+                    <h2>Array — তালিকা রাখার পাত্র</h2>
+                    <div class="chapter-sub">push, pop, map, filter, reduce, find</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির কাছে একটা খাতা আছে যেখানে পণ্যের তালিকা লেখা। JavaScript-এ এই তালিকাকে Array বলে। তালিকায় যোগ
+                    করা, বাদ দেওয়া, খোঁজা — সব করা যায়।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">arrays.js</div>
+                </div>
+                <pre><span class="c-kw">const</span> <span class="c-var">fruits</span> = [<span class="c-str">"আম"</span>, <span class="c-str">"কলা"</span>, <span class="c-str">"আনারস"</span>];
+
+<span class="c-cmt">// ইনডেক্স দিয়ে অ্যাক্সেস (০ থেকে শুরু)</span>
+<span class="c-var">fruits</span>[<span class="c-num">0</span>]  <span class="c-cmt">// "আম"</span>
+<span class="c-var">fruits</span>[<span class="c-num">2</span>]  <span class="c-cmt">// "আনারস"</span>
+<span class="c-var">fruits</span>.<span class="c-obj">length</span> <span class="c-cmt">// 3</span>
+
+<span class="c-cmt">// ➕ যোগ করা</span>
+<span class="c-var">fruits</span>.<span class="c-fn">push</span>(<span class="c-str">"লিচু"</span>);   <span class="c-cmt">// শেষে যোগ</span>
+<span class="c-var">fruits</span>.<span class="c-fn">unshift</span>(<span class="c-str">"পেয়ারা"</span>); <span class="c-cmt">// শুরুতে যোগ</span>
+
+<span class="c-cmt">// ➖ বাদ দেওয়া</span>
+<span class="c-var">fruits</span>.<span class="c-fn">pop</span>();   <span class="c-cmt">// শেষেরটা বাদ</span>
+<span class="c-var">fruits</span>.<span class="c-fn">shift</span>(); <span class="c-cmt">// প্রথমটা বাদ</span>
+
+<span class="c-cmt">// 🔍 খোঁজা</span>
+<span class="c-var">fruits</span>.<span class="c-fn">includes</span>(<span class="c-str">"কলা"</span>)  <span class="c-cmt">// true</span>
+<span class="c-var">fruits</span>.<span class="c-fn">indexOf</span>(<span class="c-str">"আম"</span>)    <span class="c-cmt">// 0</span>
+
+<span class="c-cmt">// 🔄 POWERFUL METHODS</span>
+
+<span class="c-cmt">// map — সবকিছু রূপান্তর</span>
+<span class="c-kw">const</span> <span class="c-var">prices</span> = [<span class="c-num">100</span>, <span class="c-num">200</span>, <span class="c-num">300</span>];
+<span class="c-kw">const</span> <span class="c-var">doubled</span> = <span class="c-var">prices</span>.<span class="c-fn">map</span>(<span class="c-var">p</span> <span class="c-op">=></span> <span class="c-var">p</span> <span class="c-op">*</span> <span class="c-num">2</span>); <span class="c-cmt">// [200, 400, 600]</span>
+
+<span class="c-cmt">// filter — শর্তে বাছাই</span>
+<span class="c-kw">const</span> <span class="c-var">expensive</span> = <span class="c-var">prices</span>.<span class="c-fn">filter</span>(<span class="c-var">p</span> <span class="c-op">=></span> <span class="c-var">p</span> <span class="c-op">></span> <span class="c-num">150</span>); <span class="c-cmt">// [200, 300]</span>
+
+<span class="c-cmt">// reduce — একটা মানে পরিণত করা</span>
+<span class="c-kw">const</span> <span class="c-var">total</span> = <span class="c-var">prices</span>.<span class="c-fn">reduce</span>((<span class="c-var">sum</span>, <span class="c-var">p</span>) <span class="c-op">=></span> <span class="c-var">sum</span> <span class="c-op">+</span> <span class="c-var">p</span>, <span class="c-num">0</span>); <span class="c-cmt">// 600</span>
+
+<span class="c-cmt">// find — প্রথমটা খুঁজে বের করা</span>
+<span class="c-kw">const</span> <span class="c-var">found</span> = <span class="c-var">prices</span>.<span class="c-fn">find</span>(<span class="c-var">p</span> <span class="c-op">=></span> <span class="c-var">p</span> <span class="c-op">></span> <span class="c-num">150</span>); <span class="c-cmt">// 200</span>
+
+<span class="c-cmt">// sort — সাজানো</span>
+<span class="c-var">prices</span>.<span class="c-fn">sort</span>((<span class="c-var">a</span>, <span class="c-var">b</span>) <span class="c-op">=></span> <span class="c-var">a</span> <span class="c-op">-</span> <span class="c-var">b</span>); <span class="c-cmt">// ছোট থেকে বড়</span>
+
+<span class="c-cmt">// Spread — কপি করা</span>
+<span class="c-kw">const</span> <span class="c-var">copy</span> = [<span class="c-op">...</span><span class="c-var">prices</span>]; <span class="c-cmt">// আলাদা copy</span></pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 8: OBJECT ===== -->
+        <div class="chapter" id="chapter8">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(126,231,135,0.15);color:var(--accent3)">8</div>
+                <div>
+                    <h2>Object — ডেটার ঘর</h2>
+                    <div class="chapter-sub">Properties, Methods, Destructuring, Spread</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির পণ্যের বিস্তারিত তথ্য রাখতে হবে — নাম, দাম, ক্যাটাগরি, স্টক। এতগুলো তথ্য একসাথে রাখতে Object
+                    ব্যবহার হয়। Object হলো চাবি-তালার মতো — চাবি দিয়ে মান বের করা যায়।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">objects.js</div>
+                </div>
+                <pre><span class="c-cmt">// Object তৈরি</span>
+<span class="c-kw">const</span> <span class="c-var">product</span> = {
+  <span class="c-obj">name</span>: <span class="c-str">"চা"</span>,
+  <span class="c-obj">price</span>: <span class="c-num">20</span>,
+  <span class="c-obj">stock</span>: <span class="c-num">100</span>,
+  <span class="c-obj">isAvailable</span>: <span class="c-bool">true</span>,
+  <span class="c-cmt">// Method (Object এর ফাংশন)</span>
+  <span class="c-obj">describe</span>: <span class="c-kw">function</span>() {
+    <span class="c-kw">return</span> <span class="c-str">`${this.name} - ৳${this.price}`</span>;
+  }
+};
+
+<span class="c-cmt">// অ্যাক্সেস করা</span>
+<span class="c-var">product</span>.<span class="c-obj">name</span>       <span class="c-cmt">// "চা" (dot notation)</span>
+<span class="c-var">product</span>[<span class="c-str">"price"</span>]   <span class="c-cmt">// 20 (bracket notation)</span>
+<span class="c-var">product</span>.<span class="c-fn">describe()</span> <span class="c-cmt">// "চা - ৳20"</span>
+
+<span class="c-cmt">// নতুন property যোগ / পরিবর্তন</span>
+<span class="c-var">product</span>.<span class="c-obj">brand</span> = <span class="c-str">"ইসপাহানি"</span>;
+<span class="c-var">product</span>.<span class="c-obj">price</span> = <span class="c-num">25</span>;
+
+<span class="c-cmt">// Destructuring — সহজে বের করা ✅</span>
+<span class="c-kw">const</span> { <span class="c-obj">name</span>, <span class="c-obj">price</span> } = <span class="c-var">product</span>;
+console.<span class="c-fn">log</span>(<span class="c-var">name</span>, <span class="c-var">price</span>); <span class="c-cmt">// "চা" 25</span>
+
+<span class="c-cmt">// Rename করে destructure</span>
+<span class="c-kw">const</span> { <span class="c-obj">name</span>: <span class="c-var">itemName</span> } = <span class="c-var">product</span>;
+
+<span class="c-cmt">// Spread — object কপি / মার্জ</span>
+<span class="c-kw">const</span> <span class="c-var">updated</span> = { <span class="c-op">...</span><span class="c-var">product</span>, <span class="c-obj">price</span>: <span class="c-num">30</span> }; <span class="c-cmt">// নতুন object, price বদলানো</span>
+
+<span class="c-cmt">// Object.keys, values, entries</span>
+Object.<span class="c-fn">keys</span>(<span class="c-var">product</span>);    <span class="c-cmt">// ["name", "price", ...]</span>
+Object.<span class="c-fn">values</span>(<span class="c-var">product</span>);  <span class="c-cmt">// ["চা", 25, ...]</span>
+Object.<span class="c-fn">entries</span>(<span class="c-var">product</span>); <span class="c-cmt">// [["name","চা"], ...]</span></pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 9: DOM ===== -->
+        <div class="chapter" id="chapter9">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(255,123,114,0.15);color:var(--accent4)">9</div>
+                <div>
+                    <h2>DOM — ওয়েবপেজ নিয়ন্ত্রণ</h2>
+                    <div class="chapter-sub">getElementById, querySelector, createElement, innerHTML</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির দোকানে একটা বোর্ড আছে। JavaScript দিয়ে সে বোর্ডের লেখা বদলাতে পারে, নতুন জিনিস যোগ করতে পারে,
+                    রং পরিবর্তন করতে পারে। এই বোর্ডটাই হলো DOM — Document Object Model। HTML-এর প্রতিটা element একটা
+                    object।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">dom.js</div>
+                </div>
+                <pre><span class="c-cmt">// ১. Element নির্বাচন করা (Selecting)</span>
+<span class="c-kw">const</span> <span class="c-var">el1</span> = document.<span class="c-fn">getElementById</span>(<span class="c-str">"myId"</span>);
+<span class="c-kw">const</span> <span class="c-var">el2</span> = document.<span class="c-fn">querySelector</span>(<span class="c-str">".myClass"</span>);  <span class="c-cmt">// প্রথমটা</span>
+<span class="c-kw">const</span> <span class="c-var">els</span> = document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">"p"</span>);     <span class="c-cmt">// সব p</span>
+
+<span class="c-cmt">// ২. লেখা পরিবর্তন</span>
+<span class="c-var">el1</span>.<span class="c-obj">textContent</span> = <span class="c-str">"নতুন লেখা"</span>; <span class="c-cmt">// শুধু টেক্সট</span>
+<span class="c-var">el1</span>.<span class="c-obj">innerHTML</span> = <span class="c-str">"&lt;b&gt;Bold লেখা&lt;/b&gt;"</span>; <span class="c-cmt">// HTML সহ</span>
+
+<span class="c-cmt">// ৩. Style পরিবর্তন</span>
+<span class="c-var">el1</span>.<span class="c-obj">style</span>.<span class="c-obj">color</span> = <span class="c-str">"red"</span>;
+<span class="c-var">el1</span>.<span class="c-obj">style</span>.<span class="c-obj">backgroundColor</span> = <span class="c-str">"yellow"</span>;
+<span class="c-var">el1</span>.<span class="c-obj">style</span>.<span class="c-obj">fontSize</span> = <span class="c-str">"24px"</span>;
+
+<span class="c-cmt">// ৪. Class পরিবর্তন</span>
+<span class="c-var">el1</span>.<span class="c-obj">classList</span>.<span class="c-fn">add</span>(<span class="c-str">"active"</span>);
+<span class="c-var">el1</span>.<span class="c-obj">classList</span>.<span class="c-fn">remove</span>(<span class="c-str">"hidden"</span>);
+<span class="c-var">el1</span>.<span class="c-obj">classList</span>.<span class="c-fn">toggle</span>(<span class="c-str">"dark"</span>);   <span class="c-cmt">// থাকলে সরায়, না থাকলে যোগ করে</span>
+<span class="c-var">el1</span>.<span class="c-obj">classList</span>.<span class="c-fn">contains</span>(<span class="c-str">"active"</span>); <span class="c-cmt">// true/false</span>
+
+<span class="c-cmt">// ৫. Attribute পরিবর্তন</span>
+<span class="c-var">el1</span>.<span class="c-fn">setAttribute</span>(<span class="c-str">"href"</span>, <span class="c-str">"https://example.com"</span>);
+<span class="c-var">el1</span>.<span class="c-fn">getAttribute</span>(<span class="c-str">"id"</span>);
+
+<span class="c-cmt">// ৬. নতুন element তৈরি ও যোগ করা</span>
+<span class="c-kw">const</span> <span class="c-var">div</span> = document.<span class="c-fn">createElement</span>(<span class="c-str">"div"</span>);
+<span class="c-var">div</span>.<span class="c-obj">textContent</span> = <span class="c-str">"নতুন div"</span>;
+<span class="c-var">div</span>.<span class="c-obj">className</span> = <span class="c-str">"card"</span>;
+document.<span class="c-obj">body</span>.<span class="c-fn">appendChild</span>(<span class="c-var">div</span>);
+
+<span class="c-cmt">// ৭. Element মুছে ফেলা</span>
+<span class="c-var">el1</span>.<span class="c-fn">remove</span>();</pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== CHAPTER 10: EVENTS ===== -->
+        <div class="chapter" id="chapter10">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(210,168,255,0.15);color:var(--accent5)">10</div>
+                <div>
+                    <h2>Events — ঘটনা শোনা</h2>
+                    <div class="chapter-sub">click, input, submit, keydown, mouseover</div>
+                </div>
+            </div>
+
+            <div class="story">
+                <div class="story-label">📖 গল্প</div>
+                <p>রাফির দোকানে একটা ঘণ্টা আছে — কেউ দরজায় এলে ঘণ্টা বাজে, রাফি সাড়া দেয়। JavaScript-এ Event ঠিক
+                    এভাবে কাজ করে — কোনো ঘটনা ঘটলে (click, type, scroll) কোড চলে।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">events.js</div>
+                </div>
+                <pre><span class="c-kw">const</span> <span class="c-var">btn</span> = document.<span class="c-fn">getElementById</span>(<span class="c-str">"myBtn"</span>);
+
+<span class="c-cmt">// ১. addEventListener — সবচেয়ে ভালো পদ্ধতি</span>
+<span class="c-var">btn</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span>, <span class="c-kw">function</span>(<span class="c-var">event</span>) {
+  console.<span class="c-fn">log</span>(<span class="c-str">"বাটন ক্লিক হলো!"</span>);
+  console.<span class="c-fn">log</span>(<span class="c-var">event</span>.<span class="c-obj">target</span>); <span class="c-cmt">// কোন element ক্লিক হলো</span>
+});
+
+<span class="c-cmt">// ২. সাধারণ Events</span>
+<span class="c-var">btn</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span>, handler);       <span class="c-cmt">// ক্লিক</span>
+<span class="c-var">btn</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"mouseover"</span>, handler);    <span class="c-cmt">// মাউস উপরে</span>
+<span class="c-var">btn</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"mouseout"</span>, handler);     <span class="c-cmt">// মাউস সরলে</span>
+
+<span class="c-kw">const</span> <span class="c-var">input</span> = document.<span class="c-fn">getElementById</span>(<span class="c-str">"myInput"</span>);
+<span class="c-var">input</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"input"</span>, (<span class="c-var">e</span>) <span class="c-op">=></span> {
+  console.<span class="c-fn">log</span>(<span class="c-var">e</span>.<span class="c-obj">target</span>.<span class="c-obj">value</span>); <span class="c-cmt">// টাইপ করা মান</span>
+});
+<span class="c-var">input</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"keydown"</span>, (<span class="c-var">e</span>) <span class="c-op">=></span> {
+  <span class="c-kw">if</span> (<span class="c-var">e</span>.<span class="c-obj">key</span> <span class="c-op">===</span> <span class="c-str">"Enter"</span>) console.<span class="c-fn">log</span>(<span class="c-str">"Enter চাপলো"</span>);
+});
+
+<span class="c-cmt">// ৩. Event Delegation — parent এ event, child এ কাজ</span>
+<span class="c-kw">const</span> <span class="c-var">list</span> = document.<span class="c-fn">querySelector</span>(<span class="c-str">"ul"</span>);
+<span class="c-var">list</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span>, (<span class="c-var">e</span>) <span class="c-op">=></span> {
+  <span class="c-kw">if</span> (<span class="c-var">e</span>.<span class="c-obj">target</span>.<span class="c-obj">tagName</span> <span class="c-op">===</span> <span class="c-str">"LI"</span>) {
+    console.<span class="c-fn">log</span>(<span class="c-var">e</span>.<span class="c-obj">target</span>.<span class="c-obj">textContent</span>);
+  }
+});
+
+<span class="c-cmt">// ৪. preventDefault — ডিফল্ট কাজ বন্ধ</span>
+<span class="c-kw">const</span> <span class="c-var">form</span> = document.<span class="c-fn">querySelector</span>(<span class="c-str">"form"</span>);
+<span class="c-var">form</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"submit"</span>, (<span class="c-var">e</span>) <span class="c-op">=></span> {
+  <span class="c-var">e</span>.<span class="c-fn">preventDefault</span>(); <span class="c-cmt">// page reload বন্ধ</span>
+  <span class="c-cmt">// নিজের কাজ করো</span>
+});</pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== INTERACTIVE DEMO ===== -->
+        <div id="live-demo">
+            <h3>🎮 Interactive Demo — নিজে চেষ্টা করো</h3>
+            <div class="demo-tabs">
+                <button class="demo-tab active" onclick="switchTab('variables')">Variables</button>
+                <button class="demo-tab" onclick="switchTab('array')">Array</button>
+                <button class="demo-tab" onclick="switchTab('dom')">DOM</button>
+                <button class="demo-tab" onclick="switchTab('calc')">Calculator</button>
+            </div>
+
+            <div class="demo-panel active" id="tab-variables">
+                <p style="color:var(--text-muted);margin-bottom:1rem">নিচে নাম লিখে template literal দেখো:</p>
+                <input class="demo-input" id="nameInput" placeholder="তোমার নাম লিখো..." />
+                <input class="demo-input" id="ageInput" type="number" placeholder="বয়স..." />
+                <button class="demo-btn" onclick="runVarDemo()">চালাও</button>
+                <div class="demo-output" id="varOutput">// এখানে result দেখাবে</div>
+            </div>
+
+            <div class="demo-panel" id="tab-array">
+                <p style="color:var(--text-muted);margin-bottom:1rem">Array methods চেষ্টা করো:</p>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                    <button class="demo-btn" onclick="arrayDemo('map')">map()</button>
+                    <button class="demo-btn secondary" onclick="arrayDemo('filter')">filter()</button>
+                    <button class="demo-btn secondary" onclick="arrayDemo('reduce')">reduce()</button>
+                    <button class="demo-btn secondary" onclick="arrayDemo('find')">find()</button>
+                </div>
+                <div class="demo-output" id="arrayOutput">// numbers = [10, 25, 50, 100, 200, 75]</div>
+            </div>
+
+            <div class="demo-panel" id="tab-dom">
+                <p style="color:var(--text-muted);margin-bottom:1rem">DOM manipulation দেখো:</p>
+                <div id="domTarget"
+                    style="padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:0.8rem;transition:all 0.3s;">
+                    আমি একটা div element!</div>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                    <button class="demo-btn" onclick="changeText()">Text বদলাও</button>
+                    <button class="demo-btn secondary" onclick="changeColor()">Color বদলাও</button>
+                    <button class="demo-btn secondary" onclick="changeSize()">Size বদলাও</button>
+                    <button class="demo-btn secondary" onclick="resetDOM()">Reset</button>
+                </div>
+            </div>
+
+            <div class="demo-panel" id="tab-calc">
+                <p style="color:var(--text-muted);margin-bottom:1rem">দোকানের বিল ক্যালকুলেটর:</p>
+                <div style="display:flex;gap:.5rem;margin-bottom:.5rem;">
+                    <input class="demo-input" id="calcPrice" type="number" placeholder="দাম (টাকা)" style="margin:0" />
+                    <input class="demo-input" id="calcQty" type="number" placeholder="পরিমাণ" style="margin:0" />
+                </div>
+                <input class="demo-input" id="calcDiscount" type="number" placeholder="ছাড় % (ঐচ্ছিক)" />
+                <button class="demo-btn" onclick="calcBill()">বিল তৈরি করো</button>
+                <div class="demo-output" id="calcOutput">// বিল এখানে দেখাবে</div>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== DYNAMIC WEBSITE ===== -->
+        <div id="dynamic-site">
+            <div class="site-header">
+                <h2>🛒 রাফির স্মার্ট টাস্ক ম্যানেজার</h2>
+                <p>DOM + Events + Array সব একসাথে ব্যবহার করে বানানো!</p>
+            </div>
+            <div class="site-body">
+                <div class="task-input-area">
+                    <input id="taskInput" placeholder="নতুন কাজ লিখো..." />
+                    <button id="addBtn" onclick="addTask()">+ যোগ করো</button>
+                </div>
+                <ul id="taskList"></ul>
+                <div class="task-stats">
+                    <div class="stat">
+                        <div class="stat-num" id="totalStat">0</div>
+                        <div class="stat-label">মোট কাজ</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num" id="doneStat" style="color:var(--accent3)">0</div>
+                        <div class="stat-label">সম্পন্ন</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num" id="pendingStat" style="color:var(--accent4)">0</div>
+                        <div class="stat-label">বাকি</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== SOLVED PROBLEMS ===== -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-num" style="background:rgba(210,168,255,0.15);color:var(--accent5)">✓</div>
+                <div>
+                    <h2>Solved Problems — গল্পে সমাধান</h2>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-label">🧩 Problem 1 — সমাধান করা</div>
+                <h4>FizzBuzz: ১ থেকে ২০ পর্যন্ত — ৩ এর গুণিতক = Fizz, ৫ এর = Buzz, দুটোই = FizzBuzz</h4>
+                <p>রাফির দোকানে খেলা: ৩ দিয়ে ভাগ হলে "চা", ৫ দিয়ে ভাগ হলে "বিস্কুট", দুটোই হলে "চা-বিস্কুট"!</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">fizzbuzz.js</div>
+                </div>
+                <pre><span class="c-kw">for</span> (<span class="c-kw">let</span> <span class="c-var">i</span> = <span class="c-num">1</span>; <span class="c-var">i</span> <span class="c-op"><=</span> <span class="c-num">20</span>; <span class="c-var">i</span>++) {
+  <span class="c-kw">if</span> (<span class="c-var">i</span> <span class="c-op">%</span> <span class="c-num">15</span> <span class="c-op">===</span> <span class="c-num">0</span>) {
+    console.<span class="c-fn">log</span>(<span class="c-str">"FizzBuzz"</span>);
+  } <span class="c-kw">else if</span> (<span class="c-var">i</span> <span class="c-op">%</span> <span class="c-num">3</span> <span class="c-op">===</span> <span class="c-num">0</span>) {
+    console.<span class="c-fn">log</span>(<span class="c-str">"Fizz"</span>);
+  } <span class="c-kw">else if</span> (<span class="c-var">i</span> <span class="c-op">%</span> <span class="c-num">5</span> <span class="c-op">===</span> <span class="c-num">0</span>) {
+    console.<span class="c-fn">log</span>(<span class="c-str">"Buzz"</span>);
+  } <span class="c-kw">else</span> {
+    console.<span class="c-fn">log</span>(<span class="c-var">i</span>);
+  }
+}
+<span class="c-cmt">// Output: 1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz...</span></pre>
+            </div>
+
+            <div class="problem">
+                <div class="problem-label">🧩 Problem 2 — সমাধান করা</div>
+                <h4>Array থেকে সর্বোচ্চ সংখ্যা বের করো</h4>
+                <p>রাফির বিভিন্ন দিনের বিক্রির তালিকা থেকে সবচেয়ে বেশি বিক্রির দিন খুঁজো।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">max-value.js</div>
+                </div>
+                <pre><span class="c-kw">const</span> <span class="c-var">sales</span> = [<span class="c-num">1500</span>, <span class="c-num">2300</span>, <span class="c-num">900</span>, <span class="c-num">3100</span>, <span class="c-num">2800</span>];
+
+<span class="c-cmt">// Math.max দিয়ে</span>
+<span class="c-kw">const</span> <span class="c-var">max</span> = Math.<span class="c-fn">max</span>(<span class="c-op">...</span><span class="c-var">sales</span>);
+console.<span class="c-fn">log</span>(<span class="c-str">`সর্বোচ্চ বিক্রি: ৳${max}`</span>); <span class="c-cmt">// ৳3100</span>
+
+<span class="c-cmt">// reduce দিয়ে (নিজে বানানো)</span>
+<span class="c-kw">const</span> <span class="c-var">highest</span> = <span class="c-var">sales</span>.<span class="c-fn">reduce</span>((<span class="c-var">max</span>, <span class="c-var">curr</span>) <span class="c-op">=></span> 
+  <span class="c-var">curr</span> <span class="c-op">></span> <span class="c-var">max</span> ? <span class="c-var">curr</span> <span class="c-op">:</span> <span class="c-var">max</span>
+, <span class="c-num">0</span>);
+
+<span class="c-cmt">// কোন দিন সেটা?</span>
+<span class="c-kw">const</span> <span class="c-var">days</span> = [<span class="c-str">"সোম"</span>, <span class="c-str">"মঙ্গল"</span>, <span class="c-str">"বুধ"</span>, <span class="c-str">"বৃহঃ"</span>, <span class="c-str">"শুক্র"</span>];
+<span class="c-kw">const</span> <span class="c-var">bestDayIndex</span> = <span class="c-var">sales</span>.<span class="c-fn">indexOf</span>(Math.<span class="c-fn">max</span>(<span class="c-op">...</span><span class="c-var">sales</span>));
+console.<span class="c-fn">log</span>(<span class="c-str">`সেরা দিন: ${days[bestDayIndex]}`</span>); <span class="c-cmt">// বৃহঃ</span></pre>
+            </div>
+
+            <div class="problem">
+                <div class="problem-label">🧩 Problem 3 — সমাধান করা</div>
+                <h4>DOM দিয়ে রঙ পরিবর্তন করো</h4>
+                <p>বাটন ক্লিক করলে পেজের থিম বদলে যাবে।</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                    </div>
+                    <div class="code-title">theme-toggle.js</div>
+                </div>
+                <pre><span class="c-kw">const</span> <span class="c-var">themeBtn</span> = document.<span class="c-fn">getElementById</span>(<span class="c-str">"themeBtn"</span>);
+<span class="c-kw">let</span> <span class="c-var">isDark</span> = <span class="c-bool">true</span>;
+
+<span class="c-var">themeBtn</span>.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span>, () <span class="c-op">=></span> {
+  <span class="c-var">isDark</span> = <span class="c-op">!</span><span class="c-var">isDark</span>; <span class="c-cmt">// toggle</span>
+  
+  <span class="c-kw">if</span> (<span class="c-var">isDark</span>) {
+    document.<span class="c-obj">body</span>.<span class="c-obj">style</span>.<span class="c-obj">background</span> = <span class="c-str">"#0d1117"</span>;
+    document.<span class="c-obj">body</span>.<span class="c-obj">style</span>.<span class="c-obj">color</span> = <span class="c-str">"#e6edf3"</span>;
+    <span class="c-var">themeBtn</span>.<span class="c-obj">textContent</span> = <span class="c-str">"☀️ Light Mode"</span>;
+  } <span class="c-kw">else</span> {
+    document.<span class="c-obj">body</span>.<span class="c-obj">style</span>.<span class="c-obj">background</span> = <span class="c-str">"#ffffff"</span>;
+    document.<span class="c-obj">body</span>.<span class="c-obj">style</span>.<span class="c-obj">color</span> = <span class="c-str">"#000000"</span>;
+    <span class="c-var">themeBtn</span>.<span class="c-obj">textContent</span> = <span class="c-str">"🌙 Dark Mode"</span>;
+  }
+});</pre>
+            </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- ===== YOUR PROBLEM ===== -->
+        <div class="your-problem">
+            <h3>🎯 তোমার জন্য চ্যালেঞ্জ!</h3>
+            <p style="color:var(--accent);font-size:1.1rem;font-weight:600;margin:1rem 0">শপিং কার্ট বানাও!</p>
+            <div style="text-align:left;background:var(--surface);border-radius:12px;padding:1.5rem;margin:1rem 0">
+                <p>একটা পণ্যের list আছে। HTML এ বানাও:</p>
+                <p>✅ প্রতিটা পণ্যে "Add to Cart" বাটন থাকবে</p>
+                <p>✅ বাটন ক্লিক করলে cart এ যোগ হবে</p>
+                <p>✅ Cart এ মোট দাম দেখাবে</p>
+                <p>✅ Remove বাটনে কার্ট থেকে বাদ পড়বে</p>
+                <p>✅ Cart খালি হলে "কার্ট খালি" দেখাবে</p>
+            </div>
+            <p style="color:var(--text-muted);font-size:0.9rem">🔑 Hint: Array, Object, DOM, Events সব লাগবে!</p>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- QUIZ -->
+        <div id="quiz-section">
+            <h3>🧠 Quick Quiz — রিভিশন করো</h3>
+            <div id="quizContainer"></div>
+            <button class="demo-btn" onclick="showResult()" style="margin-top:1rem">ফলাফল দেখো</button>
+            <div id="quiz-result"></div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>💛 তৈরি করা হয়েছে <span>JavaScript</span> দিয়ে — রাফির গল্পে তোমার শেখার যাত্রা!</p>
+        <p style="margin-top:0.5rem;font-size:0.8rem">Variables → DataTypes → Operators → If/Else → Loops → Functions →
+            Array → Object → DOM → Events ✅</p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const total = document.body.scrollHeight - window.innerHeight;
+            const progress = window.scrollY / total;
+            document.getElementById('progressBar').style.transform = `scaleX(${progress})`;
+        });
+
+        // Tab switching
+        function switchTab(name) {
+            document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Variable Demo
+        function runVarDemo() {
+            const name = document.getElementById('nameInput').value || 'বন্ধু';
+            const age = parseInt(document.getElementById('ageInput').value) || 0;
+            const isAdult = age >= 18 ? 'প্রাপ্তবয়স্ক' : 'নাবালক';
+
+            const output = `let name = "${name}";
+let age = ${age};
+const greeting = \`হ্যালো, \${name}!\`;
+
+// Template literal:
+"হ্যালো, ${name}!"
+
+// Ternary:
+age >= 18 ? "প্রাপ্তবয়স্ক" : "নাবালক"
+// Result: "${isAdult}"
+
+typeof name  → "string"
+typeof age   → "number"`;
+
+            document.getElementById('varOutput').textContent = output;
+        }
+
+        // Array Demo
+        const numbers = [10, 25, 50, 100, 200, 75];
+        function arrayDemo(method) {
+            let result;
+            let code;
+            if (method === 'map') {
+                result = numbers.map(n => n * 2);
+                code = `numbers.map(n => n * 2)\n// [${result.join(', ')}]\n(প্রতিটা সংখ্যা দ্বিগুণ)`;
+            } else if (method === 'filter') {
+                result = numbers.filter(n => n > 50);
+                code = `numbers.filter(n => n > 50)\n// [${result.join(', ')}]\n(৫০ এর বেশি গুলো)`;
+            } else if (method === 'reduce') {
+                result = numbers.reduce((sum, n) => sum + n, 0);
+                code = `numbers.reduce((sum, n) => sum + n, 0)\n// ${result}\n(সব সংখ্যার যোগফল)`;
+            } else if (method === 'find') {
+                result = numbers.find(n => n > 60);
+                code = `numbers.find(n => n > 60)\n// ${result}\n(৬০ এর বেশি প্রথমটা)`;
+            }
+            document.getElementById('arrayOutput').textContent = `// numbers = [${numbers.join(', ')}]\n\n${code}`;
+        }
+
+        // DOM Demo
+        let colorIdx = 0;
+        const colors = ['#f7c948', '#58a6ff', '#7ee787', '#ff7b72', '#d2a8ff'];
+        let sizeToggle = false;
+
+        function changeText() {
+            const el = document.getElementById('domTarget');
+            const texts = ['textContent বদলানো হলো! ✨', 'DOM manipulation দেখো! 🎉', 'JavaScript দিয়ে সব সম্ভব! 🚀'];
+            el.textContent = texts[Math.floor(Math.random() * texts.length)];
+        }
+        function changeColor() {
+            const el = document.getElementById('domTarget');
+            el.style.borderColor = colors[colorIdx % colors.length];
+            el.style.color = colors[colorIdx % colors.length];
+            colorIdx++;
+        }
+        function changeSize() {
+            const el = document.getElementById('domTarget');
+            sizeToggle = !sizeToggle;
+            el.style.fontSize = sizeToggle ? '1.3rem' : '1rem';
+            el.style.padding = sizeToggle ? '2rem' : '1rem';
+        }
+        function resetDOM() {
+            const el = document.getElementById('domTarget');
+            el.textContent = 'আমি একটা div element!';
+            el.style.cssText = 'padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:0.8rem;transition:all 0.3s;';
+            colorIdx = 0; sizeToggle = false;
+        }
+
+        // Calculator
+        function calcBill() {
+            const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+            const qty = parseInt(document.getElementById('calcQty').value) || 1;
+            const disc = parseFloat(document.getElementById('calcDiscount').value) || 0;
+
+            const subtotal = price * qty;
+            const discAmount = (subtotal * disc) / 100;
+            const total = subtotal - discAmount;
+
+            document.getElementById('calcOutput').textContent =
+                `function generateBill(price, qty, discount) {
+  const subtotal = price * qty;       // ${price} × ${qty} = ৳${subtotal}
+  const discAmount = subtotal * discount / 100; // ৳${discAmount.toFixed(2)}
+  return subtotal - discAmount;
+}
+
+━━━━━━━━━━━━━━━
+💰 Subtotal:   ৳${subtotal.toFixed(2)}
+🏷️ Discount:   ৳${discAmount.toFixed(2)} (${disc}%)
+━━━━━━━━━━━━━━━
+✅ Total:       ৳${total.toFixed(2)}`;
+        }
+
+        // Task Manager
+        let tasks = [];
+
+        document.getElementById('taskInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const task = { id: Date.now(), text, done: false };
+            tasks.push(task);
+            input.value = '';
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+
+            if (tasks.length === 0) {
+                list.innerHTML = '<li style="text-align:center;color:var(--text-muted);padding:2rem">কোনো কাজ নেই! উপরে যোগ করো 👆</li>';
+            } else {
+                list.innerHTML = tasks.map(task => `
+      <li class="task-item ${task.done ? 'done' : ''}">
+        <div class="task-check ${task.done ? 'checked' : ''}" onclick="toggleTask(${task.id})">
+          ${task.done ? '✓' : ''}
+        </div>
+        <span class="task-text">${task.text}</span>
+        <button class="task-delete" onclick="deleteTask(${task.id})">🗑</button>
+      </li>
+    `).join('');
+            }
+
+            const done = tasks.filter(t => t.done).length;
+            document.getElementById('totalStat').textContent = tasks.length;
+            document.getElementById('doneStat').textContent = done;
+            document.getElementById('pendingStat').textContent = tasks.length - done;
+        }
+
+        renderTasks();
+
+        // QUIZ
+        const quizData = [
+            {
+                q: "let ও const এর পার্থক্য কী?",
+                opts: ["কোনো পার্থক্য নেই", "const পরিবর্তন করা যায় না", "let পরিবর্তন করা যায় না", "দুটোই পরিবর্তন করা যায়"],
+                ans: 1
+            },
+            {
+                q: "typeof null এর মান কী?",
+                opts: ['"null"', '"undefined"', '"object"', '"boolean"'],
+                ans: 2
+            },
+            {
+                q: "Array এর কোন method নতুন Array রিটার্ন করে?",
+                opts: ["push()", "pop()", "map()", "forEach()"],
+                ans: 2
+            },
+            {
+                q: "DOM এ সব p element নির্বাচন করতে কোনটা ব্যবহার করবো?",
+                opts: ["getElementById('p')", "querySelector('p')", "querySelectorAll('p')", "getElements('p')"],
+                ans: 2
+            },
+            {
+                q: "=== এবং == এর পার্থক্য কী?",
+                opts: ["কোনো পার্থক্য নেই", "=== টাইপও চেক করে", "== টাইপও চেক করে", "=== শুধু string এ কাজ করে"],
+                ans: 1
+            }
+        ];
+
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function buildQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizData.map((q, qi) => `
+    <div class="quiz-q">
+      <p>${qi + 1}. ${q.q}</p>
+      <div class="quiz-options">
+        ${q.opts.map((opt, oi) => `
+          <button class="quiz-opt" id="q${qi}o${oi}" onclick="selectAnswer(${qi}, ${oi})">${opt}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+        }
+
+        function selectAnswer(qi, oi) {
+            // clear previous
+            quizData[qi].opts.forEach((_, i) => {
+                const btn = document.getElementById(`q${qi}o${i}`);
+                btn.classList.remove('correct', 'wrong');
+            });
+
+            userAnswers[qi] = oi;
+            const btn = document.getElementById(`q${qi}o${oi}`);
+            btn.classList.add(oi === quizData[qi].ans ? 'correct' : 'wrong');
+
+            if (oi !== quizData[qi].ans) {
+                document.getElementById(`q${qi}o${quizData[qi].ans}`).classList.add('correct');
+            }
+        }
+
+        function showResult() {
+            const score = userAnswers.filter((a, i) => a === quizData[i].ans).length;
+            const result = document.getElementById('quiz-result');
+            result.style.display = 'block';
+            const emoji = score === 5 ? '🏆' : score >= 3 ? '🎉' : '💪';
+            result.innerHTML = `${emoji} তুমি ${quizData.length} এর মধ্যে <span style="color:var(--accent);font-size:1.5rem">${score}</span> পেয়েছো! ${score < 5 ? '— আরেকবার রিভিশন করো!' : '— অসাধারণ!'}`;
+        }
+
+        buildQuiz();
+
+        // Enter key for task
+        document.getElementById('taskInput').placeholder = "যেমন: Variables পড়া শেষ করো... (Enter চাপো)";
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM & Events — ৫টা Problem Solved</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06060a;
+            --s1: #0d0d14;
+            --s2: #12121c;
+            --s3: #1a1a28;
+            --border: #1e1e30;
+            --border2: #2a2a42;
+            --text: #eeeef5;
+            --muted: #6b6b8a;
+            --muted2: #9898b8;
+
+            --c1: #ff6b35;
+            /* Problem 1 - orange */
+            --c2: #00d9a3;
+            /* Problem 2 - teal */
+            --c3: #7c6af7;
+            /* Problem 3 - violet */
+            --c4: #f5c842;
+            /* Problem 4 - amber */
+            --c5: #f04070;
+            /* Problem 5 - pink */
+
+            --font-h: 'Clash Display', 'Plus Jakarta Sans', sans-serif;
+            --font-b: 'Plus Jakarta Sans', sans-serif;
+            --font-c: 'Fira Code', monospace;
+            --r: 16px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-b);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── animated grid bg ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            z-index: 1;
+            padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 4vw, 2rem) clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--s2);
+            border: 1px solid var(--border2);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            color: var(--muted2);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .blink {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00d9a3;
+            box-shadow: 0 0 8px #00d9a3;
+            animation: blink 1.4s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .2
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-h);
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.02em;
+            margin-bottom: .8rem;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+        }
+
+        .h-c1 {
+            color: var(--c1)
+        }
+
+        .h-c2 {
+            color: var(--c2)
+        }
+
+        .h-c3 {
+            color: var(--c3)
+        }
+
+        .h-c4 {
+            color: var(--c4)
+        }
+
+        .h-c5 {
+            color: var(--c5)
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--muted2);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        /* index pills */
+        .index-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .5rem;
+        }
+
+        .idx-pill {
+            padding: 6px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border2);
+            background: var(--s2);
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--muted2);
+            text-decoration: none;
+            transition: all .2s;
+            cursor: pointer;
+        }
+
+        .idx-pill:hover {
+            color: var(--text);
+            border-color: var(--border2);
+            transform: translateY(-2px)
+        }
+
+        /* ── MAIN ── */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        /* ── PROBLEM WRAPPER ── */
+        .prob {
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--s1);
+            overflow: hidden;
+            animation: slideIn .4s ease both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* colored top strip */
+        .prob-strip {
+            height: 3px;
+            width: 100%;
+        }
+
+        /* header */
+        .prob-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .prob-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .prob-info {
+            flex: 1
+        }
+
+        .prob-tag {
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .prob-name {
+            font-family: var(--font-h);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        /* explain row */
+        .prob-explain {
+            padding: .9rem 1.5rem;
+            background: var(--s2);
+            border-bottom: 1px solid var(--border);
+            font-size: .82rem;
+            color: var(--muted2);
+            line-height: 1.7;
+        }
+
+        .prob-explain strong {
+            color: var(--text);
+        }
+
+        /* DOM labels */
+        .dom-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin-top: .6rem;
+        }
+
+        .dom-lbl {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--s3);
+            border: 1px solid var(--border2);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-family: var(--font-c);
+            font-size: .7rem;
+            color: var(--muted2);
+        }
+
+        /* interactive area */
+        .prob-demo {
+            padding: 1.5rem;
+        }
+
+        /* ── COMMON CONTROLS ── */
+        input[type=text],
+        input[type=number],
+        textarea,
+        select {
+            width: 100%;
+            background: var(--s2);
+            border: 1px solid var(--border2);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: var(--text);
+            font-family: var(--font-b);
+            font-size: .9rem;
+            outline: none;
+            transition: border-color .2s;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--border2);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, .04);
+        }
+
+        .row {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin-bottom: .8rem;
+        }
+
+        .row input,
+        .row select {
+            flex: 1;
+            min-width: 140px;
+            margin: 0
+        }
+
+        button.btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-family: var(--font-b);
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        button.btn:hover {
+            transform: translateY(-1px);
+            opacity: .88;
+        }
+
+        button.btn:active {
+            transform: scale(.97);
+        }
+
+        button.ghost {
+            background: var(--s3);
+            color: var(--muted2);
+            border: 1px solid var(--border2);
+        }
+
+        button.ghost:hover {
+            color: var(--text);
+            border-color: var(--border2);
+        }
+
+        /* output box */
+        .output {
+            margin-top: 1rem;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            font-size: .85rem;
+            min-height: 52px;
+            line-height: 1.75;
+            color: var(--muted2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .output.active {
+            color: var(--text);
+        }
+
+        .output code {
+            font-family: var(--font-c);
+            font-size: .8rem;
+            background: var(--s3);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            padding: 1px 6px;
+        }
+
+        /* ════════════════════════
+   PROBLEM 1 — CHARACTER COUNTER
+════════════════════════ */
+        .p1-area {
+            margin-bottom: .6rem;
+        }
+
+        .p1-bar-bg {
+            height: 5px;
+            border-radius: 999px;
+            background: var(--border2);
+            margin: .8rem 0 .4rem;
+            overflow: hidden;
+        }
+
+        .p1-bar {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--c1);
+            transition: width .15s, background .3s;
+            width: 0%;
+        }
+
+        .p1-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .p1-count {
+            font-family: var(--font-c);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--c1);
+        }
+
+        .p1-limit {
+            color: var(--muted);
+        }
+
+        .p1-words {
+            color: var(--muted2);
+        }
+
+        /* ════════════════════════
+   PROBLEM 2 — LIVE SEARCH FILTER
+════════════════════════ */
+        .search-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+            margin-top: .8rem;
+            max-height: 260px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border2) transparent;
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: .85rem;
+            transition: all .2s;
+            cursor: default;
+            animation: fadeItem .25s ease both;
+        }
+
+        @keyframes fadeItem {
+            from {
+                opacity: 0;
+                transform: translateX(-8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .search-item:hover {
+            border-color: var(--border2);
+        }
+
+        .search-item mark {
+            background: rgba(0, 217, 163, .2);
+            color: var(--c2);
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .s-tag {
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .s-tag.fe {
+            background: rgba(124, 106, 247, .15);
+            color: var(--c3);
+        }
+
+        .s-tag.be {
+            background: rgba(0, 217, 163, .12);
+            color: var(--c2);
+        }
+
+        .s-tag.ai {
+            background: rgba(255, 107, 53, .12);
+            color: var(--c1);
+        }
+
+        .s-tag.ui {
+            background: rgba(245, 200, 66, .1);
+            color: var(--c4);
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        /* ════════════════════════
+   PROBLEM 3 — DRAG & DROP TODO
+════════════════════════ */
+        .todo-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .8rem;
+            margin-top: .4rem;
+        }
+
+        .todo-col {
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            min-height: 160px;
+        }
+
+        .todo-col-head {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .todo-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+            min-height: 80px;
+        }
+
+        .todo-item {
+            padding: 9px 12px;
+            background: var(--s3);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            font-size: .82rem;
+            cursor: grab;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all .2s;
+        }
+
+        .todo-item:hover {
+            border-color: var(--border2);
+            background: var(--s1);
+        }
+
+        .todo-item.dragging {
+            opacity: .4;
+            scale: .95;
+        }
+
+        .todo-col.drag-over {
+            border-color: var(--c3);
+            background: rgba(124, 106, 247, .05);
+        }
+
+        .drag-icon {
+            color: var(--muted);
+            font-size: .75rem;
+            cursor: grab;
+        }
+
+        .add-todo-row {
+            display: flex;
+            gap: .5rem;
+            margin-top: .8rem;
+        }
+
+        .add-todo-row input {
+            flex: 1;
+            margin: 0;
+        }
+
+        /* ════════════════════════
+   PROBLEM 4 — REAL-TIME FORM VALIDATION
+════════════════════════ */
+        .form-field {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--muted2);
+            margin-bottom: .4rem;
+        }
+
+        .field-hint {
+            font-size: .72rem;
+            font-weight: 400;
+        }
+
+        .field-wrap {
+            position: relative;
+        }
+
+        .field-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: .9rem;
+            pointer-events: none;
+            transition: all .2s;
+        }
+
+        .valid-msg {
+            font-size: .72rem;
+            margin-top: .3rem;
+            min-height: 16px;
+            transition: all .2s;
+        }
+
+        .f-ok input {
+            border-color: #00d9a3 !important;
+        }
+
+        .f-err input {
+            border-color: var(--c5) !important;
+        }
+
+        .f-ok .valid-msg {
+            color: #00d9a3;
+        }
+
+        .f-err .valid-msg {
+            color: var(--c5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: .5rem;
+            background: var(--c3);
+            color: #fff;
+        }
+
+        .submit-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .strength-bar-bg {
+            height: 4px;
+            border-radius: 999px;
+            background: var(--border2);
+            margin-top: .4rem;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            border-radius: 999px;
+            transition: all .3s;
+            width: 0;
+        }
+
+        /* ════════════════════════
+   PROBLEM 5 — COLOR MIXER
+════════════════════════ */
+        .color-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .8rem;
+            margin-bottom: 1rem;
+        }
+
+        .color-picker-group {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+        }
+
+        .color-picker-label {
+            font-size: .75rem;
+            font-weight: 600;
+            color: var(--muted2);
+        }
+
+        input[type=color] {
+            width: 100%;
+            height: 52px;
+            border-radius: 10px;
+            border: 1px solid var(--border2);
+            background: var(--s2);
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--c5);
+            cursor: pointer;
+        }
+
+        .color-preview {
+            height: 90px;
+            border-radius: 12px;
+            border: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-c);
+            font-size: .85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .9);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+            transition: background .2s;
+            cursor: pointer;
+            user-select: none;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .color-preview span {
+            font-size: .7rem;
+            opacity: .75;
+        }
+
+        .color-chips {
+            display: flex;
+            gap: .4rem;
+            flex-wrap: wrap;
+            margin-top: .6rem;
+        }
+
+        .chip {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all .2s;
+            flex-shrink: 0;
+        }
+
+        .chip:hover {
+            transform: scale(1.15);
+            border-color: rgba(255, 255, 255, .2);
+        }
+
+        /* ── CODE PEEK ── */
+        .code-peek {
+            margin-top: 1rem;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .code-peek-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: .72rem;
+            color: var(--muted);
+            font-family: var(--font-c);
+        }
+
+        .code-peek pre {
+            padding: 12px 14px;
+            font-family: var(--font-c);
+            font-size: .76rem;
+            line-height: 1.7;
+            color: var(--text);
+            overflow-x: auto;
+        }
+
+        .kw {
+            color: #ff7b72
+        }
+
+        .fn {
+            color: #d2a8ff
+        }
+
+        .str {
+            color: #a5d6ff
+        }
+
+        .cm {
+            color: #6b6b8a;
+            font-style: italic
+        }
+
+        .vr {
+            color: #ffa657
+        }
+
+        .nm {
+            color: #79c0ff
+        }
+
+        .ev {
+            color: #00d9a3
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-top: 1px solid var(--border);
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:560px) {
+            .todo-cols {
+                grid-template-columns: 1fr
+            }
+
+            .color-grid {
+                grid-template-columns: 1fr
+            }
+
+            .row {
+                flex-direction: column
+            }
+        }
+
+        /* ANIM UTILS */
+        @keyframes pop {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            40% {
+                transform: scale(1.2)
+            }
+        }
+
+        .pop {
+            animation: pop .25s ease
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ HERO ══ -->
+    <div class="hero">
+        <div class="hero-label">
+            <div class="blink"></div>DOM + Events — ৫টা Real Problem
+        </div>
+        <h1>
+            <em class="h-c1">DOM</em> দিয়ে<br>
+            <em class="h-c2">৫টা</em> সমস্যার<br>
+            <em class="h-c3">সমাধান</em>
+        </h1>
+        <p>প্রতিটা problem-এ কোন DOM method ও কোন Event ব্যবহার হলো তা দেখানো হয়েছে</p>
+        <div class="index-pills">
+            <a class="idx-pill" href="#p1">① Character Counter</a>
+            <a class="idx-pill" href="#p2">② Live Search</a>
+            <a class="idx-pill" href="#p3">③ Drag &amp; Drop</a>
+            <a class="idx-pill" href="#p4">④ Form Validation</a>
+            <a class="idx-pill" href="#p5">⑤ Color Mixer</a>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ══════════════════════════════════
+  PROBLEM 1: CHARACTER COUNTER
+══════════════════════════════════ -->
+        <div class="prob" id="p1" style="animation-delay:.05s">
+            <div class="prob-strip" style="background:var(--c1)"></div>
+            <div class="prob-head">
+                <div class="prob-badge" style="background:rgba(255,107,53,.12)">✍️</div>
+                <div class="prob-info">
+                    <div class="prob-tag" style="color:var(--c1)">Problem 01</div>
+                    <div class="prob-name">Character Counter — টাইপ করলে গুনবে</div>
+                </div>
+            </div>
+
+            <div class="prob-explain">
+                <strong>গল্প:</strong> রাফি Twitter-এ পোস্ট লিখছে। সে জানতে চায় আর কতটা লেখা যাবে। টাইপ করার সাথে সাথে
+                character কমতে থাকে। এটাই Character Counter!
+                <div class="dom-labels">
+                    <span class="dom-lbl">📌 getElementById</span>
+                    <span class="dom-lbl">🎯 addEventListener("input")</span>
+                    <span class="dom-lbl">📝 .value.length</span>
+                    <span class="dom-lbl">🎨 .style.width</span>
+                    <span class="dom-lbl">📄 .textContent</span>
+                </div>
+            </div>
+
+            <div class="prob-demo">
+                <textarea id="p1text" class="p1-area" rows="4"
+                    placeholder="এখানে কিছু লিখো... (সর্বোচ্চ ২৮০ অক্ষর)"></textarea>
+
+                <div class="p1-bar-bg">
+                    <div class="p1-bar" id="p1bar"></div>
+                </div>
+                <div class="p1-meta">
+                    <div>
+                        <span class="p1-count" id="p1count">0</span>
+                        <span class="p1-limit"> / 280</span>
+                    </div>
+                    <span class="p1-words" id="p1words">0 words</span>
+                </div>
+                <div class="output" id="p1output">👆 উপরে কিছু টাইপ করো — real-time count দেখো!</div>
+
+                <div class="code-peek">
+                    <div class="code-peek-head">
+                        <span>character-counter.js</span>
+                        <span style="color:var(--c1)">addEventListener("input")</span>
+                    </div>
+                    <pre><span class="kw">const</span> <span class="vr">textarea</span> = document.<span class="fn">getElementById</span>(<span class="str">"p1text"</span>);
+<span class="kw">const</span> <span class="vr">counter</span>  = document.<span class="fn">getElementById</span>(<span class="str">"p1count"</span>);
+<span class="kw">const</span> <span class="vr">bar</span>     = document.<span class="fn">getElementById</span>(<span class="str">"p1bar"</span>);
+<span class="kw">const</span> <span class="vr">LIMIT</span>   = <span class="nm">280</span>;
+
+<span class="cm">// 🎯 "input" event — প্রতি keystroke-এ চলে</span>
+<span class="vr">textarea</span>.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">input</span>"</span>, () => {
+  <span class="kw">const</span> <span class="vr">len</span>  = <span class="vr">textarea</span>.value.length;
+  <span class="kw">const</span> <span class="vr">pct</span>  = (len / LIMIT) * <span class="nm">100</span>;
+
+  <span class="cm">// DOM update — textContent</span>
+  <span class="vr">counter</span>.textContent = len;
+
+  <span class="cm">// DOM update — style</span>
+  <span class="vr">bar</span>.style.width = pct + <span class="str">"%"</span>;
+  <span class="vr">bar</span>.style.background =
+    pct > <span class="nm">90</span> ? <span class="str">"#f04070"</span> : <span class="str">"#ff6b35"</span>;
+});</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════
+  PROBLEM 2: LIVE SEARCH FILTER
+══════════════════════════════════ -->
+        <div class="prob" id="p2" style="animation-delay:.1s">
+            <div class="prob-strip" style="background:var(--c2)"></div>
+            <div class="prob-head">
+                <div class="prob-badge" style="background:rgba(0,217,163,.12)">🔍</div>
+                <div class="prob-info">
+                    <div class="prob-tag" style="color:var(--c2)">Problem 02</div>
+                    <div class="prob-name">Live Search Filter — টাইপ করলেই খুঁজবে</div>
+                </div>
+            </div>
+
+            <div class="prob-explain">
+                <strong>গল্প:</strong> রাফির job portal-এ ১০০০ জব আছে। সে "React" লিখলে সাথে সাথে React সম্পর্কিত জব
+                দেখাবে। কোনো button ছাড়াই — শুধু টাইপ করলেই!
+                <div class="dom-labels">
+                    <span class="dom-lbl">🎯 addEventListener("input")</span>
+                    <span class="dom-lbl">🔎 .toLowerCase().includes()</span>
+                    <span class="dom-lbl">🎨 .innerHTML</span>
+                    <span class="dom-lbl">📊 .filter()</span>
+                    <span class="dom-lbl">⚡ .map().join()</span>
+                </div>
+            </div>
+
+            <div class="prob-demo">
+                <input type="text" id="p2search" placeholder="🔍  Search by skill or role... (e.g. React, Python, UI)">
+
+                <ul class="search-list" id="p2list"></ul>
+
+                <div class="code-peek">
+                    <div class="code-peek-head">
+                        <span>live-search.js</span>
+                        <span style="color:var(--c2)">.filter() + innerHTML</span>
+                    </div>
+                    <pre><span class="kw">const</span> <span class="vr">input</span> = document.<span class="fn">getElementById</span>(<span class="str">"p2search"</span>);
+<span class="kw">const</span> <span class="vr">list</span>  = document.<span class="fn">getElementById</span>(<span class="str">"p2list"</span>);
+
+<span class="vr">input</span>.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">input</span>"</span>, () => {
+  <span class="kw">const</span> <span class="vr">q</span> = <span class="vr">input</span>.value.toLowerCase().trim();
+
+  <span class="cm">// Array.filter() — শর্তে বাছাই</span>
+  <span class="kw">const</span> <span class="vr">results</span> = <span class="vr">jobs</span>.<span class="fn">filter</span>(j =>
+    j.title.toLowerCase().<span class="fn">includes</span>(q) ||
+    j.skill.toLowerCase().<span class="fn">includes</span>(q)
+  );
+
+  <span class="cm">// DOM update — innerHTML দিয়ে</span>
+  <span class="vr">list</span>.innerHTML = <span class="vr">results</span>.<span class="fn">map</span>(j =>
+    <span class="str">`&lt;li class="search-item"&gt;...&lt;/li&gt;`</span>
+  ).<span class="fn">join</span>(<span class="str">""</span>);
+});</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════
+  PROBLEM 3: DRAG & DROP
+══════════════════════════════════ -->
+        <div class="prob" id="p3" style="animation-delay:.15s">
+            <div class="prob-strip" style="background:var(--c3)"></div>
+            <div class="prob-head">
+                <div class="prob-badge" style="background:rgba(124,106,247,.12)">🎯</div>
+                <div class="prob-info">
+                    <div class="prob-tag" style="color:var(--c3)">Problem 03</div>
+                    <div class="prob-name">Drag &amp; Drop Kanban — টেনে সরাও</div>
+                </div>
+            </div>
+
+            <div class="prob-explain">
+                <strong>গল্প:</strong> রাফি তার কাজের তালিকা manage করছে। "To Do" থেকে কাজ টেনে "Done"-এ রাখলে সেটা
+                সম্পন্ন হয়ে যাবে। Trello যেভাবে কাজ করে!
+                <div class="dom-labels">
+                    <span class="dom-lbl">🎯 dragstart / dragover / drop</span>
+                    <span class="dom-lbl">📦 dataTransfer.setData()</span>
+                    <span class="dom-lbl">🔍 getElementById()</span>
+                    <span class="dom-lbl">➕ appendChild()</span>
+                    <span class="dom-lbl">🚫 preventDefault()</span>
+                </div>
+            </div>
+
+            <div class="prob-demo">
+                <div class="todo-cols">
+                    <div class="todo-col" id="col-todo" ondragover="colDragOver(event,this)"
+                        ondragleave="colDragLeave(this)" ondrop="colDrop(event,this,'todo')">
+                        <div class="todo-col-head">
+                            <span style="color:var(--c4)">📋 To Do</span>
+                            <span id="todo-count" style="color:var(--muted);font-size:.75rem">0</span>
+                        </div>
+                        <ul class="todo-list" id="list-todo"></ul>
+                    </div>
+                    <div class="todo-col" id="col-done" ondragover="colDragOver(event,this)"
+                        ondragleave="colDragLeave(this)" ondrop="colDrop(event,this,'done')">
+                        <div class="todo-col-head">
+                            <span style="color:var(--c2)">✅ Done</span>
+                            <span id="done-count" style="color:var(--muted);font-size:.75rem">0</span>
+                        </div>
+                        <ul class="todo-list" id="list-done"></ul>
+                    </div>
+                </div>
+
+                <div class="add-todo-row">
+                    <input type="text" id="todoInput" placeholder="নতুন কাজ লিখো...">
+                    <button class="btn" id="addTodoBtn" style="background:var(--c3);color:#fff">+ Add</button>
+                </div>
+                <div class="output" id="p3output" style="margin-top:.6rem">
+                    ↕️ Card গুলো drag করে To Do ↔ Done এ সরাও!
+                </div>
+
+                <div class="code-peek">
+                    <div class="code-peek-head">
+                        <span>drag-drop.js</span>
+                        <span style="color:var(--c3)">dragstart / dragover / drop</span>
+                    </div>
+                    <pre><span class="cm">// ১. drag শুরু হলে id সেট করো</span>
+item.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">dragstart</span>"</span>, e => {
+  e.dataTransfer.<span class="fn">setData</span>(<span class="str">"id"</span>, item.id);
+  item.classList.<span class="fn">add</span>(<span class="str">"dragging"</span>);
+});
+
+<span class="cm">// ২. column-এ ঢুকলে drop allow করো</span>
+col.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">dragover</span>"</span>, e => {
+  e.<span class="fn">preventDefault</span>(); <span class="cm">// ← এটা না হলে drop কাজ করে না!</span>
+  col.classList.<span class="fn">add</span>(<span class="str">"drag-over"</span>);
+});
+
+<span class="cm">// ৩. drop হলে সেই column-এ যোগ করো</span>
+col.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">drop</span>"</span>, e => {
+  <span class="kw">const</span> <span class="vr">id</span>   = e.dataTransfer.<span class="fn">getData</span>(<span class="str">"id"</span>);
+  <span class="kw">const</span> <span class="vr">item</span> = document.<span class="fn">getElementById</span>(id);
+  col.<span class="fn">appendChild</span>(item); <span class="cm">// move!</span>
+});</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════
+  PROBLEM 4: REAL-TIME FORM VALIDATION
+══════════════════════════════════ -->
+        <div class="prob" id="p4" style="animation-delay:.2s">
+            <div class="prob-strip" style="background:var(--c4)"></div>
+            <div class="prob-head">
+                <div class="prob-badge" style="background:rgba(245,200,66,.1)">📋</div>
+                <div class="prob-info">
+                    <div class="prob-tag" style="color:var(--c4)">Problem 04</div>
+                    <div class="prob-name">Real-Time Form Validation — ভুল হলেই দেখাবে</div>
+                </div>
+            </div>
+
+            <div class="prob-explain">
+                <strong>গল্প:</strong> রাফি signup করছে। ইমেইল ঠিকমতো লিখলে সবুজ, ভুল হলে লাল। পাসওয়ার্ড দুর্বল হলে bar
+                দেখাবে। Submit button তখনই active হবে যখন সব ঠিক থাকবে।
+                <div class="dom-labels">
+                    <span class="dom-lbl">🎯 addEventListener("input")</span>
+                    <span class="dom-lbl">🧪 RegExp.test()</span>
+                    <span class="dom-lbl">🎨 classList.add/remove()</span>
+                    <span class="dom-lbl">🔒 button.disabled</span>
+                    <span class="dom-lbl">📝 .textContent</span>
+                </div>
+            </div>
+
+            <div class="prob-demo">
+                <!-- Name -->
+                <div class="form-field" id="ff-name">
+                    <div class="form-label">
+                        <span>Full Name</span>
+                        <span class="field-hint">কমপক্ষে ৩ অক্ষর</span>
+                    </div>
+                    <div class="field-wrap">
+                        <input type="text" id="f-name" placeholder="তোমার পুরো নাম...">
+                        <span class="field-icon" id="fi-name"></span>
+                    </div>
+                    <div class="valid-msg" id="vm-name"></div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-field" id="ff-email">
+                    <div class="form-label">
+                        <span>Email Address</span>
+                        <span class="field-hint">valid email হতে হবে</span>
+                    </div>
+                    <div class="field-wrap">
+                        <input type="text" id="f-email" placeholder="you@example.com">
+                        <span class="field-icon" id="fi-email"></span>
+                    </div>
+                    <div class="valid-msg" id="vm-email"></div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-field" id="ff-pass">
+                    <div class="form-label">
+                        <span>Password</span>
+                        <span class="field-hint" id="strength-label">—</span>
+                    </div>
+                    <div class="field-wrap">
+                        <input type="text" id="f-pass" placeholder="Strong password...">
+                        <span class="field-icon" id="fi-pass"></span>
+                    </div>
+                    <div class="strength-bar-bg">
+                        <div class="strength-bar" id="sbar"></div>
+                    </div>
+                    <div class="valid-msg" id="vm-pass"></div>
+                </div>
+
+                <button class="btn submit-btn" id="submitBtn" disabled>
+                    ✓ Create Account
+                </button>
+                <div class="output" id="p4output" style="margin-top:.8rem">
+                    👆 উপরের fields-এ টাইপ করলে real-time validation দেখো
+                </div>
+
+                <div class="code-peek">
+                    <div class="code-peek-head">
+                        <span>form-validation.js</span>
+                        <span style="color:var(--c4)">regex + classList</span>
+                    </div>
+                    <pre><span class="kw">const</span> <span class="vr">emailReg</span> = <span class="str">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>;
+
+<span class="vr">emailInput</span>.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">input</span>"</span>, () => {
+  <span class="kw">const</span> <span class="vr">ok</span> = <span class="vr">emailReg</span>.<span class="fn">test</span>(emailInput.value);
+
+  <span class="cm">// classList দিয়ে style বদলাও</span>
+  field.classList.<span class="fn">toggle</span>(<span class="str">"f-ok"</span>,  ok);
+  field.classList.<span class="fn">toggle</span>(<span class="str">"f-err"</span>, !ok);
+
+  <span class="cm">// message দেখাও</span>
+  msg.textContent = ok
+    ? <span class="str">"✓ Valid email"</span>
+    : <span class="str">"✗ Invalid email format"</span>;
+
+  <span class="cm">// submit button enable/disable</span>
+  submitBtn.disabled = !<span class="fn">allValid</span>();
+});</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════
+  PROBLEM 5: COLOR MIXER
+══════════════════════════════════ -->
+        <div class="prob" id="p5" style="animation-delay:.25s">
+            <div class="prob-strip" style="background:var(--c5)"></div>
+            <div class="prob-head">
+                <div class="prob-badge" style="background:rgba(240,64,112,.12)">🎨</div>
+                <div class="prob-info">
+                    <div class="prob-tag" style="color:var(--c5)">Problem 05</div>
+                    <div class="prob-name">Color Mixer — রং মেশাও, কোড পাও</div>
+                </div>
+            </div>
+
+            <div class="prob-explain">
+                <strong>গল্প:</strong> রাফি designer। সে দুটো রং মিশিয়ে নতুন রং বানাতে চায়। Opacity slider দিয়ে
+                transparency কমাতে পারবে। Preview box-এ ক্লিক করলে HEX code copy হবে।
+                <div class="dom-labels">
+                    <span class="dom-lbl">🎯 addEventListener("input")</span>
+                    <span class="dom-lbl">🎯 addEventListener("click")</span>
+                    <span class="dom-lbl">🎨 .style.background</span>
+                    <span class="dom-lbl">📋 navigator.clipboard</span>
+                    <span class="dom-lbl">🔢 parseInt() hex→rgb</span>
+                </div>
+            </div>
+
+            <div class="prob-demo">
+                <div class="color-grid">
+                    <div class="color-picker-group">
+                        <div class="color-picker-label">🅐 Color 1</div>
+                        <input type="color" id="color1" value="#7c6af7">
+                    </div>
+                    <div class="color-picker-group">
+                        <div class="color-picker-label">🅑 Color 2</div>
+                        <input type="color" id="color2" value="#f04070">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:.8rem">
+                    <div
+                        style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted2);margin-bottom:.4rem">
+                        <span>🔀 Mix Ratio</span>
+                        <span id="mixLabel">50% / 50%</span>
+                    </div>
+                    <input type="range" id="mixRatio" min="0" max="100" value="50">
+                </div>
+
+                <div style="margin-bottom:1rem">
+                    <div
+                        style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted2);margin-bottom:.4rem">
+                        <span>🌫️ Opacity</span>
+                        <span id="opacityLabel">100%</span>
+                    </div>
+                    <input type="range" id="opacityRange" min="0" max="100" value="100">
+                </div>
+
+                <div class="color-preview" id="colorPreview" title="Click to copy HEX">
+                    <span id="mixedHex">#---</span>
+                    <span>Click to copy</span>
+                </div>
+
+                <div class="color-chips" id="savedChips"></div>
+                <div style="display:flex;gap:.5rem;margin-top:.6rem">
+                    <button class="btn" id="saveColorBtn" style="background:var(--c5);color:#fff;flex:1">💾 Save
+                        Color</button>
+                    <button class="btn ghost" id="clearChipsBtn">🗑 Clear</button>
+                </div>
+                <div class="output" id="p5output" style="margin-top:.6rem">
+                    🎨 রং মেশাও → Preview click করলে HEX copy হবে!
+                </div>
+
+                <div class="code-peek">
+                    <div class="code-peek-head">
+                        <span>color-mixer.js</span>
+                        <span style="color:var(--c5)">hex→rgb mix→hex</span>
+                    </div>
+                    <pre><span class="cm">// hex string → {r,g,b}</span>
+<span class="kw">function</span> <span class="fn">hexToRgb</span>(hex) {
+  <span class="kw">return</span> {
+    r: <span class="fn">parseInt</span>(hex.<span class="fn">slice</span>(<span class="nm">1</span>,<span class="nm">3</span>), <span class="nm">16</span>),
+    g: <span class="fn">parseInt</span>(hex.<span class="fn">slice</span>(<span class="nm">3</span>,<span class="nm">5</span>), <span class="nm">16</span>),
+    b: <span class="fn">parseInt</span>(hex.<span class="fn">slice</span>(<span class="nm">5</span>,<span class="nm">7</span>), <span class="nm">16</span>),
+  };
+}
+
+<span class="cm">// mix → rgba string</span>
+<span class="kw">function</span> <span class="fn">mixColors</span>(c1, c2, ratio) {
+  <span class="kw">const</span> a = <span class="fn">hexToRgb</span>(c1), b = <span class="fn">hexToRgb</span>(c2);
+  <span class="kw">const</span> t = ratio / <span class="nm">100</span>;
+  <span class="kw">return</span> {
+    r: Math.<span class="fn">round</span>(a.r*(1-t) + b.r*t),
+    g: Math.<span class="fn">round</span>(a.g*(1-t) + b.g*t),
+    b: Math.<span class="fn">round</span>(a.b*(1-t) + b.b*t),
+  };
+}
+
+<span class="cm">// DOM event chain</span>
+[color1, color2, mixRatio, opacityRange]
+  .<span class="fn">forEach</span>(el =>
+    el.<span class="fn">addEventListener</span>(<span class="str">"<span class="ev">input</span>"</span>, updatePreview)
+  );</pre>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>DOM + Events</strong> — ৫টা Real Problem, Pure Vanilla JavaScript &nbsp;·&nbsp;
+        getElementById · querySelector · addEventListener · classList · innerHTML · appendChild
+    </footer>
+
+
+    <!-- ══════════════════════════════════════════════════
+  JAVASCRIPT — সব ৫টা problem-এর logic এখানে
+══════════════════════════════════════════════════ -->
+    <script>
+
+        /* ════════════════════════════════
+           PROBLEM 1 — CHARACTER COUNTER
+           Event: "input"
+           DOM: getElementById, .value.length, .textContent, .style
+        ════════════════════════════════ */
+        (function () {
+            const textarea = document.getElementById('p1text');
+            const countEl = document.getElementById('p1count');
+            const barEl = document.getElementById('p1bar');
+            const wordsEl = document.getElementById('p1words');
+            const output = document.getElementById('p1output');
+            const LIMIT = 280;
+
+            // 🎯 "input" event — প্রতি keystroke-এ চলে
+            textarea.addEventListener('input', () => {
+                const len = textarea.value.length;
+                const pct = Math.min((len / LIMIT) * 100, 100);
+                const words = textarea.value.trim()
+                    ? textarea.value.trim().split(/\s+/).length : 0;
+                const left = LIMIT - len;
+
+                // DOM update — textContent
+                countEl.textContent = len;
+                wordsEl.textContent = words + ' word' + (words !== 1 ? 's' : '');
+
+                // DOM update — style (progress bar)
+                barEl.style.width = pct + '%';
+                barEl.style.background = pct > 90 ? 'var(--c5)' : pct > 70 ? 'var(--c4)' : 'var(--c1)';
+
+                // output message
+                output.className = 'output active';
+                if (len === 0) {
+                    output.textContent = '👆 উপরে কিছু টাইপ করো — real-time count দেখো!';
+                    output.className = 'output';
+                } else if (left < 0) {
+                    output.textContent = `⚠️ সীমা ছাড়িয়ে গেছো! ${Math.abs(left)} অক্ষর বেশি।`;
+                    output.style.color = 'var(--c5)';
+                } else if (left <= 20) {
+                    output.textContent = `🔴 মাত্র ${left} অক্ষর বাকি!`;
+                    output.style.color = 'var(--c5)';
+                } else {
+                    output.textContent = `✅ ${len} অক্ষর টাইপ হয়েছে, ${left} অক্ষর বাকি।`;
+                    output.style.color = '';
+                }
+            });
+        })();
+
+
+        /* ════════════════════════════════
+             PROBLEM 2 — LIVE SEARCH FILTER
+           Event: "input"
+           DOM: .innerHTML, .filter(), mark tag
+        ════════════════════════════════ */
+        (function () {
+            const jobs = [
+                { title: 'Frontend Developer', skill: 'React', tag: 'fe' },
+                { title: 'Backend Engineer', skill: 'Node.js', tag: 'be' },
+                { title: 'AI/ML Engineer', skill: 'Python', tag: 'ai' },
+                { title: 'UI/UX Designer', skill: 'Figma', tag: 'ui' },
+                { title: 'React Native Developer', skill: 'React', tag: 'fe' },
+                { title: 'Python Developer', skill: 'Django', tag: 'be' },
+                { title: 'Data Scientist', skill: 'TensorFlow', tag: 'ai' },
+                { title: 'Product Designer', skill: 'UI Design', tag: 'ui' },
+                { title: 'Vue.js Developer', skill: 'Vue', tag: 'fe' },
+                { title: 'Database Administrator', skill: 'PostgreSQL', tag: 'be' },
+                { title: 'Machine Learning Eng', skill: 'PyTorch', tag: 'ai' },
+                { title: 'Interaction Designer', skill: 'Prototyping', tag: 'ui' },
+            ];
+
+            const tagMap = { fe: 'Frontend', be: 'Backend', ai: 'AI/ML', ui: 'UI/UX' };
+            const searchEl = document.getElementById('p2search');
+            const listEl = document.getElementById('p2list');
+
+            function highlight(text, q) {
+                if (!q) return text;
+                const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                return text.replace(re, '<mark>$1</mark>');
+            }
+
+            function renderList(q) {
+                const filtered = q
+                    ? jobs.filter(j =>
+                        j.title.toLowerCase().includes(q) ||
+                        j.skill.toLowerCase().includes(q))
+                    : jobs;
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = `<div class="no-result">😕 "${q}" এর জন্য কোনো result নেই</div>`;
+                    return;
+                }
+                // DOM update — innerHTML দিয়ে list তৈরি
+                listEl.innerHTML = filtered.map((j, i) => `
+      <li class="search-item" style="animation-delay:${i * 0.04}s">
+        <div>
+          <div style="font-weight:600;font-size:.85rem">${highlight(j.title, q)}</div>
+          <div style="font-size:.75rem;color:var(--muted2);margin-top:2px">${highlight(j.skill, q)}</div>
+        </div>
+        <span class="s-tag ${j.tag}">${tagMap[j.tag]}</span>
+      </li>
+    `).join('');
+            }
+
+            // 🎯 "input" event
+            searchEl.addEventListener('input', () => {
+                renderList(searchEl.value.toLowerCase().trim());
+            });
+
+            renderList(''); // initial
+        })();
+
+
+        /* ════════════════════════════════
+           PROBLEM 3 — DRAG & DROP KANBAN
+           Events: dragstart, dragover, dragleave, drop, dragend
+           DOM: appendChild, classList, getElementById
+        ════════════════════════════════ */
+        (function () {
+            const todoList = document.getElementById('list-todo');
+            const doneList = document.getElementById('list-done');
+            const input = document.getElementById('todoInput');
+            const addBtn = document.getElementById('addTodoBtn');
+            const output = document.getElementById('p3output');
+            const todoCount = document.getElementById('todo-count');
+            const doneCount = document.getElementById('done-count');
+
+            let dragId = null;
+            let itemCounter = 0;
+
+            const emojis = ['📌', '🔥', '⚡', '✨', '🎯', '💡', '🚀', '📝'];
+
+            function updateCounts() {
+                todoCount.textContent = todoList.querySelectorAll('.todo-item').length;
+                doneCount.textContent = doneList.querySelectorAll('.todo-item').length;
+            }
+
+            function makeItem(text) {
+                const li = document.createElement('li');
+                const id = 'task-' + (++itemCounter);
+                const icon = emojis[itemCounter % emojis.length];
+                li.className = 'todo-item';
+                li.id = id;
+                li.draggable = true;
+                li.innerHTML = `<span class="drag-icon">⠿</span>${icon} ${text}`;
+
+                // 🎯 dragstart — drag শুরু হলে id সেট করো
+                li.addEventListener('dragstart', e => {
+                    dragId = id;
+                    e.dataTransfer.setData('text/plain', id);
+                    setTimeout(() => li.classList.add('dragging'), 0);
+                });
+
+                // dragend — drag শেষ হলে class সরাও
+                li.addEventListener('dragend', () => {
+                    li.classList.remove('dragging');
+                    dragId = null;
+                    updateCounts();
+                });
+
+                return li;
+            }
+
+            // initial tasks
+            ['JavaScript শেখা', 'DOM practice করা', 'Events বোঝা']
+                .forEach(t => todoList.appendChild(makeItem(t)));
+            ['HTML-CSS শেষ করা'].forEach(t => doneList.appendChild(makeItem(t)));
+            updateCounts();
+
+            // Add task
+            function addTask() {
+                const txt = input.value.trim();
+                if (!txt) return;
+                todoList.appendChild(makeItem(txt));
+                input.value = '';
+                updateCounts();
+                output.className = 'output active';
+                output.textContent = `✅ "${txt}" কাজ যোগ হলো! টেনে Done-এ দাও।`;
+            }
+            addBtn.addEventListener('click', addTask);
+            input.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+            // global dragover/drop handlers
+            window.colDragOver = function (e, col) {
+                e.preventDefault();         // ← এটা না হলে drop কাজ করে না!
+                col.classList.add('drag-over');
+            };
+            window.colDragLeave = function (col) {
+                col.classList.remove('drag-over');
+            };
+            window.colDrop = function (e, col, colName) {
+                e.preventDefault();
+                col.classList.remove('drag-over');
+                const id = e.dataTransfer.getData('text/plain');
+                const item = document.getElementById(id);
+                if (!item) return;
+
+                const targetList = col.querySelector('.todo-list');
+                targetList.appendChild(item);  // DOM: appendChild দিয়ে move করো
+                updateCounts();
+
+                output.className = 'output active';
+                output.textContent = colName === 'done'
+                    ? `🎉 কাজ Done-এ গেল!`
+                    : `↩️ কাজ আবার To Do-তে ফিরল`;
+            };
+        })();
+
+
+        /* ════════════════════════════════
+           PROBLEM 4 — REAL-TIME FORM VALIDATION
+           Event: "input", "submit"
+           DOM: classList.add/remove/toggle, .disabled, .textContent
+        ════════════════════════════════ */
+        (function () {
+            const fName = document.getElementById('f-name');
+            const fEmail = document.getElementById('f-email');
+            const fPass = document.getElementById('f-pass');
+            const ffName = document.getElementById('ff-name');
+            const ffEmail = document.getElementById('ff-email');
+            const ffPass = document.getElementById('ff-pass');
+            const vmName = document.getElementById('vm-name');
+            const vmEmail = document.getElementById('vm-email');
+            const vmPass = document.getElementById('vm-pass');
+            const fiName = document.getElementById('fi-name');
+            const fiEmail = document.getElementById('fi-email');
+            const fiPass = document.getElementById('fi-pass');
+            const sbar = document.getElementById('sbar');
+            const slabel = document.getElementById('strength-label');
+            const sbtn = document.getElementById('submitBtn');
+            const output = document.getElementById('p4output');
+
+            const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            function setField(ff, icon, vm, ok, okMsg, errMsg) {
+                ff.classList.toggle('f-ok', ok);
+                ff.classList.toggle('f-err', !ok);
+                icon.textContent = ok ? '✅' : '❌';
+                vm.textContent = ok ? okMsg : errMsg;
+            }
+
+            function getStrength(p) {
+                let s = 0;
+                if (p.length >= 8) s++;
+                if (/[A-Z]/.test(p)) s++;
+                if (/[0-9]/.test(p)) s++;
+                if (/[^A-Za-z0-9]/.test(p)) s++;
+                return s; // 0-4
+            }
+
+            function allValid() {
+                return ffName.classList.contains('f-ok') &&
+                    ffEmail.classList.contains('f-ok') &&
+                    ffPass.classList.contains('f-ok');
+            }
+
+            // 🎯 Name validation
+            fName.addEventListener('input', () => {
+                const ok = fName.value.trim().length >= 3;
+                setField(ffName, fiName, vmName, ok,
+                    '✓ Name looks good!',
+                    '✗ কমপক্ষে ৩ অক্ষর লিখো');
+                sbtn.disabled = !allValid();
+            });
+
+            // 🎯 Email validation
+            fEmail.addEventListener('input', () => {
+                const ok = emailReg.test(fEmail.value.trim());
+                setField(ffEmail, fiEmail, vmEmail, ok,
+                    '✓ Valid email address',
+                    '✗ সঠিক email লিখো (e.g. name@gmail.com)');
+                sbtn.disabled = !allValid();
+            });
+
+            // 🎯 Password strength
+            fPass.addEventListener('input', () => {
+                const v = fPass.value;
+                const s = getStrength(v);
+                const ok = s >= 3;
+                const labels = ['', 'Weak 🔴', 'Fair 🟡', 'Good 🟠', 'Strong 🟢'];
+                const colors = ['', 'var(--c5)', 'var(--c4)', 'var(--c1)', 'var(--c2)'];
+                const pct = v.length ? (s / 4) * 100 : 0;
+
+                sbar.style.width = pct + '%';
+                sbar.style.background = colors[s] || 'transparent';
+                slabel.textContent = labels[s] || '—';
+                slabel.style.color = colors[s] || '';
+
+                setField(ffPass, fiPass, vmPass, ok,
+                    '✓ Strong password!',
+                    '✗ বড় হাতের অক্ষর, সংখ্যা ও special char দাও');
+                sbtn.disabled = !allValid();
+            });
+
+            // Submit
+            sbtn.addEventListener('click', () => {
+                output.className = 'output active';
+                output.textContent = `🎉 Signup সফল! নাম: "${fName.value}", Email: "${fEmail.value}"`;
+                output.style.color = 'var(--c2)';
+            });
+        })();
+
+
+        /* ════════════════════════════════
+           PROBLEM 5 — COLOR MIXER
+           Events: "input", "click"
+           DOM: .style.background, navigator.clipboard
+        ════════════════════════════════ */
+        (function () {
+            const c1El = document.getElementById('color1');
+            const c2El = document.getElementById('color2');
+            const ratioEl = document.getElementById('mixRatio');
+            const opacityEl = document.getElementById('opacityRange');
+            const preview = document.getElementById('colorPreview');
+            const hexEl = document.getElementById('mixedHex');
+            const mixLabel = document.getElementById('mixLabel');
+            const opLabel = document.getElementById('opacityLabel');
+            const saveBtn = document.getElementById('saveColorBtn');
+            const clearBtn = document.getElementById('clearChipsBtn');
+            const chipsEl = document.getElementById('savedChips');
+            const output = document.getElementById('p5output');
+            const savedColors = [];
+
+            function hexToRgb(hex) {
+                return {
+                    r: parseInt(hex.slice(1, 3), 16),
+                    g: parseInt(hex.slice(3, 5), 16),
+                    b: parseInt(hex.slice(5, 7), 16),
+                };
+            }
+            function toHex(v) { return v.toString(16).padStart(2, '0'); }
+            function rgbToHex(r, g, b) { return '#' + toHex(r) + toHex(g) + toHex(b); }
+
+            function mixColors(hex1, hex2, ratio) {
+                const a = hexToRgb(hex1), b = hexToRgb(hex2), t = ratio / 100;
+                return {
+                    r: Math.round(a.r * (1 - t) + b.r * t),
+                    g: Math.round(a.g * (1 - t) + b.g * t),
+                    b: Math.round(a.b * (1 - t) + b.b * t),
+                };
+            }
+
+            function getTextColor(r, g, b) {
+                // luminance check
+                const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                return lum > 0.55 ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.95)';
+            }
+
+            let currentHex = '#7c6af7';
+
+            function update() {
+                const ratio = parseInt(ratioEl.value);
+                const opacity = parseInt(opacityEl.value) / 100;
+                const { r, g, b } = mixColors(c1El.value, c2El.value, ratio);
+                currentHex = rgbToHex(r, g, b);
+
+                // DOM update — style.background
+                preview.style.background = `rgba(${r},${g},${b},${opacity})`;
+                preview.style.color = getTextColor(r, g, b);
+                hexEl.textContent = currentHex.toUpperCase();
+                mixLabel.textContent = `${100 - ratio}% / ${ratio}%`;
+                opLabel.textContent = Math.round(opacity * 100) + '%';
+            }
+
+            // 🎯 "input" events on all controls
+            [c1El, c2El, ratioEl, opacityEl].forEach(el =>
+                el.addEventListener('input', update)
+            );
+
+            // 🎯 click to copy HEX
+            preview.addEventListener('click', () => {
+                navigator.clipboard.writeText(currentHex.toUpperCase()).then(() => {
+                    output.className = 'output active';
+                    output.textContent = `📋 "${currentHex.toUpperCase()}" clipboard-এ copy হলো!`;
+                    output.style.color = 'var(--c2)';
+                }).catch(() => {
+                    output.textContent = `🎨 Mixed color: ${currentHex.toUpperCase()}`;
+                });
+            });
+
+            // save chip
+            saveBtn.addEventListener('click', () => {
+                if (savedColors.length >= 12) {
+                    output.textContent = '⚠️ সর্বোচ্চ ১২টা রং save করা যাবে।';
+                    return;
+                }
+                savedColors.push(currentHex);
+                renderChips();
+                output.className = 'output active';
+                output.textContent = `💾 "${currentHex.toUpperCase()}" save হলো!`;
+                output.style.color = 'var(--c4)';
+            });
+
+            function renderChips() {
+                chipsEl.innerHTML = savedColors.map((c, i) =>
+                    `<div class="chip" style="background:${c}" title="${c}"
+        onclick="copyChip('${c}')" data-idx="${i}"></div>`
+                ).join('');
+            }
+
+            window.copyChip = function (hex) {
+                navigator.clipboard.writeText(hex.toUpperCase()).catch(() => { });
+                output.textContent = `📋 "${hex.toUpperCase()}" copy হলো!`;
+                output.style.color = 'var(--c2)';
+            };
+
+            clearBtn.addEventListener('click', () => {
+                savedColors.length = 0;
+                chipsEl.innerHTML = '';
+                output.textContent = '🗑 Saved colors cleared!';
+                output.style.color = '';
+            });
+
+            update(); // initial render
+        })();
+
+    </script>
+</body>
+
+</html>
